@@ -1,0 +1,41 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>#2301 visual sign-off — all 75 screens</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font:15px/1.5 Montserrat,system-ui;background:#f6f4ef;color:#1d2433}
+header{background:#0a1626;color:#eaf1f9;padding:22px 20px}
+header h1{margin:0 0 4px;font-size:22px;font-weight:800}
+header p{margin:0;color:#8ea3bd}
+main{max-width:1200px;margin:0 auto;padding:18px}
+.box{background:#fff;border:1px solid #e3ded3;border-radius:12px;padding:16px 18px;margin:0 0 16px}
+h2{font-size:17px;margin:0 0 8px}
+li{margin:3px 0}
+.k{display:inline-block;background:#f5821f;color:#fff;border-radius:6px;padding:0 7px;font-weight:700;font-size:12px}
+nav a{display:inline-block;margin:0 10px 0 0;color:#c2410c;font-weight:700}
+iframe{width:100%;border:0;background:#fff;border-radius:12px}
+</style></head><body>
+<header><h1>Release #2301 · visual sign-off · all 75 screens</h1>
+<p>The release changes the shared app frame, so every screen is shown. Phone 390 px at 3x. Each screen sits beside its approved drawing.</p></header>
+<main>
+<div class="box"><h2>How to sign</h2>
+<p>Reply with <b>"pass all"</b>, or the screen ids you want fixed first (for example "fix links:3, school:16"). Each flaw below is waiting for your ruling: <b>fix now</b>, or <b>accept with an owner and follow-up</b>. Nothing is signed until you say so.</p></div>
+
+<div class="box"><h2>Flaws found (for your ruling)</h2><ol>
+<li><span class="k">all sheets</span> No dimmed background behind sheets, and they cover the bottom bar. The app has the dim style (theme .dim) but these sheets never use it. Seen on ysp:15, ysp:24, ysp:35, stagehistory:1, own19:2, report19:1, report19:4, rsm:15.</li>
+<li><span class="k">office screens</span> Tab strip cut at the right edge (5th tab hidden); the active-tab underline stays on the first tab; title shown twice on controls:13 and controls:19.</li>
+<li><span class="k">school:16</span> Statement debit wraps every 4 characters, so it can't be read. <span class="k">school:7</span> receipt rows crush the name, amount and invoice link. <span class="k">school:3 / school:5</span> labels wrap one syllable per line.</li>
+<li><span class="k">targets:9 / targets:12</span> Tables clipped ("Actio") with a sideways scroll; targets:1 scope wraps over 3 lines.</li>
+<li><span class="k">raw text</span> "utm_source / utm_medium / utm_campaign" on links:2; campaign codes like "one_family_x" in link titles; codes like "payment_pending" on stagehistory:1; developer event names in the change log (controls:19).</li>
+<li><span class="k">forms</span> Tall boxes with floating labels and phone-native date pickers (mm/dd/yyyy) on controls:20, lead:8, presence:1, own19:11, school:5.</li>
+<li><span class="k">controls:12</span> Move form opens inline and runs off the bottom. <span class="k">presence:2</span> "My presence" card hidden by the bottom bar.</li>
+<li><span class="k">yspsheet:1</span> Header cut at the top, no name or menu. <span class="k">ysp:21</span> Meet panel pushes Edit/Stop down; ysp:13 and ysp:21 headers differ.</li>
+<li><span class="k">school:17</span> Credit amount prefilled with the full invoice total, as raw digits. <span class="k">support19:1</span> count tiles have big gaps.</li>
+<li><span class="k">lead:3</span> "No previous window to compare" wraps to 4 lines. <span class="k">rsm:1</span> hero subtitle on 3 lines.</li>
+<li><span class="k">fixed already</span> /crm/app/link with no code crashed the page; now lands on My links (commit 84899eae9, browser test red→green).</li>
+</ol>
+<p><b>Not shown:</b> pwa:home (no role exists today without a home screen). Partly shown: ysp:1 shows the offline notice; ysp:10 "family added" step; access:6 sign-out notices; onb-ysp:11 mismatch state.</p></div>
+
+<nav class="box"><a href="#a">Screens 1–38</a><a href="#b">Screens 39–75</a></nav>
+<h2 id="a">Screens 1–38</h2><iframe src="part-a.html" onload="this.style.height=this.contentDocument.documentElement.scrollHeight+'px'"></iframe>
+<h2 id="b">Screens 39–75</h2><iframe src="part-b.html" onload="this.style.height=this.contentDocument.documentElement.scrollHeight+'px'"></iframe>
+</main></body></html>
