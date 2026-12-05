@@ -1,0 +1,118 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>#2301 parts sign-off — 5 shared parts</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font:15px/1.55 Montserrat,system-ui;background:#f6f4ef;color:#1d2433}
+header.top{background:#0a1626;color:#eaf1f9;padding:22px 20px}
+header.top h1{margin:0 0 4px;font-size:22px;font-weight:800}
+header.top p{margin:0;color:#8ea3bd}
+main{max-width:1200px;margin:0 auto;padding:18px}
+.box{background:#fff;border:1px solid #e3ded3;border-radius:12px;padding:16px 18px;margin:0 0 16px}
+h2{font-size:18px;margin:0 0 6px}
+h3{font-size:15px;margin:14px 0 4px}
+li{margin:4px 0}
+.k{display:inline-block;background:#f5821f;color:#fff;border-radius:6px;padding:0 7px;font-weight:700;font-size:12px;margin-right:4px}
+.ok{display:inline-block;background:#e7f6ec;color:#166534;border-radius:6px;padding:0 7px;font-weight:700;font-size:12px}
+.warn{display:inline-block;background:#fff3e8;color:#9a3412;border-radius:6px;padding:0 7px;font-weight:700;font-size:12px}
+.part{display:grid;grid-template-columns:400px 1fr;gap:22px;align-items:start}
+.shot{max-height:900px;overflow:auto;border:1px solid #e3ded3;border-radius:12px;background:#fff}
+.shot img{display:block;width:390px}
+.rec{color:#166534;font-weight:700}
+nav a{display:inline-block;margin:0 12px 4px 0;color:#c2410c;font-weight:700}
+small{color:#5b6475}
+@media(max-width:900px){.part{grid-template-columns:1fr}}
+</style></head><body>
+<header class="top"><h1>Release #2301 · parts sign-off · 5 shared parts</h1>
+<p>Built the login way: one parts file used by both the drawings and the app, values copied from the theme and login parts, a test, and a premium check. Each picture is the part's own sample page at phone width (390 px). Scroll inside a picture to see every state.</p></header>
+<main>
+<div class="box"><h2>How to sign</h2>
+<p>Reply <b>"pass all parts"</b>, or name what to change (for example "header: menu on the left"). Each <span class="k">your call</span> below has my recommendation in green, so "pass all parts" accepts every recommendation. Nothing changes in the app until you sign. After you sign, step 2 moves each screen onto these parts, then you get the full 75-screen board again before CI.</p>
+<nav><a href="#sheet">Sheet</a><a href="#tabs">Office tab strip</a><a href="#money">Money row</a><a href="#field">Form field + date field</a><a href="#header">Screen header</a><a href="#gaps">Check gaps</a></nav></div>
+
+<div class="box"><h2>Where each part stands</h2><ul>
+<li><b>Sheet</b>: premium <span class="ok">PASS</span> in 3 rounds (target 1). Test red without the part, green with it.</li>
+<li><b>Office tab strip</b>: premium <span class="ok">PASS</span> in 1 round after I corrected my own brief (I had told it to show the field-staff bottom bar; office screens have none).</li>
+<li><b>Money row</b>: premium <span class="ok">PASS</span> in 1 round.</li>
+<li><b>Form field + date field</b>: premium <span class="ok">PASS</span> in 1 round after I sent it back to put the label above the box (your board flaw).</li>
+<li><b>Screen header</b>: premium <span class="ok">PASS</span> in <span class="warn">8 rounds</span> (target 1).</li>
+</ul></div>
+
+<section class="box" id="sheet"><h2>1 · Sheet + dimmed background</h2>
+<div class="part"><div class="shot"><img src="img/sheet.webp" alt="Sheet part: seven states" loading="lazy"></div><div>
+<p>Fixes your flaw: <i>no dimmed background behind sheets, and they cover the bottom bar.</i> Seven states: open, save off, long text, error, offline, tall (scrolls), focus on Close. Every sheet has a Close or Done.</p>
+<p><b>Screens that move onto it (13):</b> access:6 menu, report19:1, report19:4, ysp:35, own19:2, ysp:13 stage sheet, stagehistory:1, ysp:15, presence:2, rsm:15 sign-out, support19:1, own19:11, ysp:24.</p>
+<h3>Your calls</h3><ol>
+<li><span class="k">your call</span> Dim strength: drawings 45 %, app theme 55 %. <span class="rec">Recommend the drawings (45 %).</span></li>
+<li><span class="k">your call</span> Sheet shadow: drawings use the bottom bar's shadow; the sheet contract names a separate one. <span class="rec">Recommend the drawings.</span></li>
+<li><span class="k">your call</span> Two drawings (auth-fp-off, ysp-uc-sale07) show a second sheet style (bigger title, other handle). <span class="rec">Recommend one style everywhere (this one); those two drawings get updated.</span></li>
+<li><span class="k">your call</span> ysp:15 outcome is drawn as a full page, not a sheet. <span class="rec">Recommend it becomes this sheet like the others.</span></li>
+</ol>
+<h3>Deviations (for your eyes)</h3><ul>
+<li>The page behind no longer scrolls while a sheet is open; no drawing shows that.</li>
+<li>Busy and closed states have no drawing.</li>
+<li>"Sheet sits above the bottom bar" can't be shown on a sample page; a browser test proves it in step 2.</li>
+<li>Wide-screen (desktop) placement is still undecided.</li>
+</ul></div></div></section>
+
+<section class="box" id="tabs"><h2>2 · Office tab strip</h2>
+<div class="part"><div class="shot"><img src="img/tabs.webp" alt="Office tab strip: eight states" loading="lazy"></div><div>
+<p>Fixes your flaw: <i>5th tab cut off, underline stuck on the first tab.</i> Every tab reachable at 390 px; the active tab is underlined and scrolled into view. Shown in the office frame (no bottom bar).</p>
+<p><b>Screens (17):</b> decisions, approvals, switch-on, candidate, people, DNC lift, not worked, paid direct, duplicate merge, audit, stage moves, presence, cases, pace, dashboard, targets, governance. All through one edit to the app frame.</p>
+<h3>Your calls</h3><ol>
+<li><span class="k">your call</span> Active tab: underline (as you asked on the board) vs the soft orange pill the desktop drawings use. <span class="rec">Recommend the underline.</span></li>
+</ol>
+<h3>Deviations</h3><ul>
+<li>No phone drawing of the office strip exists; your drawings show desktop sidebars.</li>
+<li>The "more tabs" edge shade is faint because contrast caps how dark it can be; the main hint is the cut-off last tab.</li>
+<li>The wide-screen side rail stays in the theme (part files can't hold screen-width rules); undecided.</li>
+</ul></div></div></section>
+
+<section class="box" id="money"><h2>3 · Money row</h2>
+<div class="part"><div class="shot"><img src="img/money-row.webp" alt="Money row: receipts, statement, credit limits, agreement lines" loading="lazy"></div><div>
+<p>Fixes your flaws on <i>school:16 statement, school:7 receipts, school:3/5 wraps, school:17 credit note.</i> Amounts never wrap (₹ with Indian grouping), long names end in "…", words wrap only between words.</p>
+<p><b>Your rulings drawn in:</b> derived from the Today list row (no billing phone drawing exists, this page becomes the drawing); credit note starts <b>empty</b> with Billed / Credited so far / Most still creditable shown above it.</p>
+<p><b>Screens:</b> school:16, school:7, school:3, school:5, school:17 (plus invoice, aging, confirm, institution checked in step 2).</p>
+<h3>Deviations</h3><ul>
+<li>Caption letter-spacing (.04em) is written as a number: same value as the theme token, which the drawings don't carry.</li>
+<li>A total-row background with no source was removed; the total row stands out by colour and weight.</li>
+</ul></div></div></section>
+
+<section class="box" id="field"><h2>4 · Form field + date field</h2>
+<div class="part"><div><div class="shot"><img src="img/field.webp" alt="Form field states" loading="lazy"></div><h3>Date field</h3><div class="shot"><img src="img/date-field.webp" alt="Date field states" loading="lazy"></div></div><div>
+<p>Fixes your flaw: <i>tall boxes with floating labels and mm/dd/yyyy dates.</i> Label above the box, copied from your signed-off login part. Date shows as text ("5 Dec 2026"); a tap opens the phone's own picker (your ruling).</p>
+<p><b>Screens:</b> all 14 date fields (school:2/3/4/6/17, targets:1/9, controls:20, lead:6, links:5-8) and the move form (controls:12), plus 24 other form screens.</p>
+<h3>Your calls</h3><ol>
+<li><span class="k">your call</span> The orange focus border (same as on the login screens) is 2.59 : 1 on white, under the 3 : 1 minimum for borders. <span class="rec">Recommend the deeper orange (--brand-deep, 3.26 : 1) for focus borders, in login and here.</span></li>
+</ol>
+<h3>Deviations</h3><ul>
+<li>Some drawings (lead:8, controls:20) put the label inside the box; those drawings get updated to label-above.</li>
+<li>Kannada month names need a translator (English goes in now).</li>
+<li>The children's-data warning wording on forms is still undecided; the sample shows today's contract text.</li>
+</ul></div></div></section>
+
+<section class="box" id="header"><h2>5 · Screen header</h2>
+<div class="part"><div><div class="shot"><img src="img/header.webp" alt="Header states" loading="lazy"></div><h3>With a sheet open</h3><div class="shot"><img src="img/header-sheet.webp" alt="Header with a sheet open" loading="lazy"></div></div><div>
+<p>Fixes your flaws: <i>yspsheet:1 header cut with no name or menu; ysp:13 and ysp:21 headers differ; rsm:1 subtitle on 3 lines.</i> States: Today welcome (wave, name, streak, sync line), RSM welcome, long names, empty, offline, syncing, error, plain sub-screen header, one family header for ysp:13 and ysp:21, office header, pressed/focus, sheet open.</p>
+<h3>Your calls</h3><ol>
+<li><span class="k">your call</span> Menu on sub-screens: the drawings show none; your Today contract puts it left of the greeting; rsm:1 draws none. <span class="rec">Recommend: Today keeps your contract (menu from the name); sub-screens show the menu button on the right.</span></li>
+<li><span class="k">your call</span> Office header has a small arrow by the name that no drawing shows. <span class="rec">Recommend dropping the arrow.</span></li>
+<li><span class="k">your call</span> The theme's press effect shrinks small buttons below the 44 px touch size. <span class="rec">Recommend colour-only press on small icon buttons (everywhere, in step 2).</span></li>
+</ol>
+<h3>Deviations</h3><ul>
+<li>No office header drawing exists; this one is drafted. The office state is still shown above the field-staff bottom bar on this page; I'll move it to the office frame.</li>
+<li>ysp:13 follows the newer family-header kit, not the older storyboard version.</li>
+<li>The sync line reads "Update now," to screen readers before the status, partly because "Sync" isn't on the check's list of allowed button words.</li>
+</ul></div></div></section>
+
+<section class="box" id="links"><h2>Also done (no part needed): links labels</h2>
+<p>links:2 labels now read in plain English ("Where you will share it", "Type of channel"…), never "utm_source". links:1 and links:3 titles read "Diwali fair", not "diwali_fair". Each has a test that failed before the fix and passes after.</p>
+<ol>
+<li><span class="k">your call</span> Titles show a cleaned-up campaign code, because the server sends no campaign name (the name exists in the database). <span class="rec">Recommend sending the real campaign name in step 2 so titles show it.</span></li>
+</ol>
+<ul><li>Your approved links drawings themselves show "(utm_source)" and codes like "nov_webinar". I followed your board flaw over the drawing; those drawings get refreshed.</li></ul></section>
+
+<section class="box" id="gaps"><h2>Gaps found in the premium check</h2><ul>
+<li>It passed a page that printed raw CSS as visible text (header, round 2). Only the capture caught it.</li>
+<li>It passed fields whose borders were invisible (form field, round 1). Only the capture caught it.</li>
+</ul><p>Guards are frozen until Today ships (your rule), so I'm not changing the check now. Every part was also checked by eye at 3x, which is what caught both.</p></section>
+</main></body></html>
