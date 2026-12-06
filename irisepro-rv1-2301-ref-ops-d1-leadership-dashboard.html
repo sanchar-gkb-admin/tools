@@ -1,0 +1,353 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>Leadership dashboard — console reference (lead:1, lead:3)</title><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet"><style>:root{
+/* COLOUR: 12 core + 5 status colours, each with one soft tint */
+--brand:#f5821f;--brand-hi:#ff8a3d;--brand-deep:#f45d20;--brand-ink:#9a3412;--brand-soft:#fff3e8;
+--ink:#0b1b33;--muted:#5b6b82;--line:#d5dde7;--divider:#eef1f5;--page:#f4f6fa;--surface:#ffffff;--navy:#0f2a4d;
+--ok:#137a43;--ok-soft:#e7f6ee;--warn:#8a5a00;--warn-soft:#fff4dc;--hot:#b8360a;--hot-soft:#ffe8dc;--cold:#1d4ed8;--cold-soft:#e3ecfd;--bad:#b42318;--bad-soft:#fde8e6;
+--on-brand:#2b1300;
+--grad-brand:linear-gradient(135deg,var(--brand-hi),var(--brand-deep));--grad-hero:linear-gradient(160deg,var(--brand-soft),#ffe2c7);--grad-money:linear-gradient(160deg,var(--navy),var(--ink));
+/* TYPE: 7 sizes */
+--font:Montserrat,"Noto Sans Kannada",system-ui,sans-serif;
+--fs-caption:12px;--fs-label:13px;--fs-body:16px;--fs-title:18px;--fs-heading:20px;--fs-hero:24px;--fs-number:28px;
+--fw-regular:500;--fw-medium:600;--fw-bold:700;--fw-black:800;--lh:1.5;--track-tight:-.02em;
+/* SPACING: strict 4/8 scale */
+--sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:20px;--sp-6:24px;--sp-8:32px;
+/* SHAPE + DEPTH */
+--r-sm:8px;--r-md:12px;--r-lg:16px;--r-xl:24px;--r-pill:999px;
+--elev-card:0 1px 2px rgba(11,27,51,.06),0 2px 6px rgba(11,27,51,.06);--elev-float:0 1px 2px rgba(11,27,51,.07),0 3px 10px rgba(11,27,51,.07);--elev-brand:0 6px 14px rgba(244,93,32,.35);--elev-bar:0 -4px 16px rgba(11,27,51,.06);
+/* SIZES */
+--tap:44px;--btn-h:48px;--fab:52px;--av:40px;--ic-sm:20px;--ic-md:24px;--bar-h:6px;--hero-overlap:32px;
+/* MOTION */
+--dur-fast:120ms;--dur:220ms;--dur-slow:320ms;--dur-count:600ms;--stagger:40ms;--ease-out:cubic-bezier(.2,.8,.2,1);
+}
+@media (prefers-reduced-motion:reduce){:root{--dur-fast:0ms;--dur:0ms;--dur-slow:0ms;--dur-count:0ms;--stagger:0ms}}
+:root{
+/* NEW IN V4 (spec v4 section "New in v4") */
+--gutter:var(--sp-4);--tabbar:76px;--hair:1px;--bw:2px;--chk:24px;--dot:4px;--chip-py:2px;--ring-d:72px;--ring-hole:54px;--ta-h:120px;--thumb:72px;--qr:96px;--focus-w:3px;--focus-off:2px;--frame-w:390px;--frame-h:844px;--frame-r:28px;--frame-bg:#e6eaf0;--frame-shadow:0 10px 40px rgba(11,27,51,.18);--bp-console:1280px;--console-w:1440px;--console-h:900px;--side-w:232px;--panel-w:520px;--content-max:1180px;--a4-w:794px;--a4-h:1123px;--a4-pad:56px;--doc-font:"Noto Sans",Arial,sans-serif;--fs-doc:11px;--email-w:600px;
+}
+/* ---- CONSOLE KIT (tokens only) ---- */
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--page)}
+body{font-family:var(--font);font-size:var(--fs-body);line-height:var(--lh);color:var(--ink);background:var(--page);-webkit-font-smoothing:antialiased}
+.num{font-variant-numeric:tabular-nums;font-weight:var(--fw-black);letter-spacing:var(--track-tight)}
+svg{display:block}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:var(--focus-w) solid var(--brand-ink);outline-offset:var(--focus-off)}
+
+/* console nav */
+.app{display:grid;grid-template-columns:var(--side-w) minmax(0,1fr);min-height:100vh}
+.side{background:var(--grad-money);color:var(--line);padding:var(--sp-5) var(--sp-3);display:flex;flex-direction:column;gap:var(--sp-1);position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:var(--sp-3);padding:0 var(--sp-2) var(--sp-6)}
+.mark{flex:none;width:var(--av);height:var(--av);border-radius:var(--r-md);background:var(--grad-brand);color:var(--on-brand);display:grid;place-items:center;font-weight:var(--fw-black);font-size:var(--fs-title);box-shadow:var(--elev-brand)}
+.brand b{display:block;color:var(--surface);font-size:var(--fs-label);font-weight:var(--fw-black);line-height:1.25}
+.brand span{font-size:var(--fs-caption);font-weight:var(--fw-medium);color:var(--line)}
+.side a{display:flex;align-items:center;gap:var(--sp-3);min-height:var(--tap);padding:0 var(--sp-3);border-radius:var(--r-pill);font-size:var(--fs-label);font-weight:var(--fw-bold);color:var(--line)}
+.side a svg{flex:none;width:var(--ic-sm);height:var(--ic-sm)}
+.side a:hover{background:rgba(255,255,255,.08)}
+.side a.on{background:var(--grad-brand);color:var(--on-brand);box-shadow:var(--elev-brand)}
+.side a .ct{margin-left:auto;font-size:var(--fs-caption);font-weight:var(--fw-black);background:rgba(255,255,255,.14);color:var(--surface);padding:0 var(--sp-2);border-radius:var(--r-pill)}
+.side .grp{font-size:var(--fs-caption);font-weight:var(--fw-bold);color:var(--line);opacity:.8;padding:var(--sp-4) var(--sp-3) var(--sp-1)}
+.side .foot{margin-top:auto;display:flex;align-items:center;gap:var(--sp-3);padding:var(--sp-3) var(--sp-2) 0;border-top:var(--hair) solid rgba(255,255,255,.12)}
+.side .foot .av{width:var(--av);height:var(--av);border-radius:var(--r-md);background:rgba(255,255,255,.12);color:var(--surface);display:grid;place-items:center;font-weight:var(--fw-black);font-size:var(--fs-label)}
+.side .foot b{display:block;font-size:var(--fs-label);color:var(--surface);font-weight:var(--fw-bold)}.side .foot span{font-size:var(--fs-caption);font-weight:var(--fw-medium)}
+
+/* top bar */
+.main{min-width:0;padding:var(--sp-6) var(--sp-8) var(--sp-8)}
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--sp-4);flex-wrap:wrap}
+.top h1{font-size:var(--fs-hero);font-weight:var(--fw-black);letter-spacing:var(--track-tight);line-height:1.2}
+.top .sub{font-size:var(--fs-label);font-weight:var(--fw-medium);color:var(--muted);margin-top:var(--sp-1)}
+.top .sub b{color:var(--ok);font-weight:var(--fw-bold)}
+.tools{display:flex;align-items:center;gap:var(--sp-3);flex-wrap:wrap}
+.drp{display:flex;align-items:center;gap:var(--sp-3);min-height:var(--tap);padding:var(--sp-1) var(--sp-4) var(--sp-1) var(--sp-3);background:var(--surface);border-radius:var(--r-md);box-shadow:var(--elev-card);font-size:var(--fs-label);font-weight:var(--fw-bold);color:var(--ink);border:0;font-family:inherit;cursor:pointer;text-align:left}
+.drp svg{flex:none;width:var(--ic-sm);height:var(--ic-sm);color:var(--brand-ink)}
+.drp small{display:block;font-size:var(--fs-caption);font-weight:var(--fw-medium);color:var(--muted);line-height:1.3}
+.drp .chev{color:var(--muted);width:var(--sp-4);height:var(--sp-4)}
+.cmp{display:flex;align-items:center;gap:var(--sp-2);min-height:var(--tap);padding:0 var(--sp-3);border-radius:var(--r-md);background:var(--surface);box-shadow:var(--elev-card);font-size:var(--fs-label);font-weight:var(--fw-bold)}
+.sw{flex:none;width:calc(var(--sp-8) + var(--sp-1));height:var(--sp-5);border-radius:var(--r-pill);background:var(--ok);position:relative}
+.sw::after{content:"";position:absolute;top:var(--sp-1);right:var(--sp-1);width:var(--sp-3);height:var(--sp-3);border-radius:50%;background:var(--surface)}
+.chips{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;margin-top:var(--sp-4)}
+.chips .lab{font-size:var(--fs-label);font-weight:var(--fw-bold);color:var(--muted);margin-right:var(--sp-1)}
+.fc{display:inline-flex;align-items:center;gap:var(--sp-2);min-height:var(--tap);padding:0 var(--sp-4);border-radius:var(--r-pill);background:var(--surface);box-shadow:var(--elev-card);font-size:var(--fs-label);font-weight:var(--fw-bold);color:var(--ink);white-space:nowrap}
+.fc.on{background:var(--navy);color:var(--surface);box-shadow:none}
+.fc svg{width:var(--sp-4);height:var(--sp-4)}
+.tag{display:inline-flex;align-items:center;gap:var(--sp-1);font-size:var(--fs-caption);font-weight:var(--fw-black);color:var(--warn);background:var(--warn-soft);padding:var(--chip-py) var(--sp-3);border-radius:var(--r-pill);white-space:nowrap}
+.chips .sep{flex:1}
+
+/* card grid */
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--sp-6);margin-top:var(--sp-6)}
+.card{background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--elev-card);padding:var(--sp-6);min-width:0}
+.c4{grid-column:span 4}.c5{grid-column:span 5}.c7{grid-column:span 7}.c8{grid-column:span 8}.c12{grid-column:span 12}
+.hd{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--sp-3);margin-bottom:var(--sp-4)}
+.hd h2{font-size:var(--fs-title);font-weight:var(--fw-black);letter-spacing:var(--track-tight);line-height:1.3}
+.hd p{font-size:var(--fs-label);color:var(--muted);font-weight:var(--fw-medium);margin-top:var(--sp-1)}
+.lk{display:inline-flex;align-items:center;min-height:var(--tap);font-size:var(--fs-label);font-weight:var(--fw-bold);color:var(--brand-ink);white-space:nowrap}
+
+/* scorecards */
+.tiles{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto auto;gap:var(--sp-6);margin-top:var(--sp-6)}
+.kpi{background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--elev-card);padding:var(--sp-5) var(--sp-6);grid-column:span 4;min-width:0;display:flex;flex-direction:column}
+.kpi .lb{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);font-size:var(--fs-label);font-weight:var(--fw-bold);color:var(--muted)}
+.kpi .v{font-size:var(--fs-number);line-height:1.2;margin-top:var(--sp-1)}
+.kpi .who{font-size:var(--fs-label);font-weight:var(--fw-bold);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .who span{color:var(--muted);font-weight:var(--fw-medium)}
+.kpi .ft{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--sp-3);margin-top:auto;padding-top:var(--sp-3)}
+.kpi .ft small{font-size:var(--fs-caption);font-weight:var(--fw-medium);color:var(--muted)}
+.spk{width:calc(var(--sp-8) * 3);height:var(--sp-8);flex:none;overflow:visible}
+.spk .ln{fill:none;stroke:var(--navy);stroke-width:2;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.spk .ar{fill:var(--divider)}
+.spk.dn .ln{stroke:var(--bad)}.spk.dn .ar{fill:var(--bad-soft)}
+.dl{display:inline-flex;align-items:center;gap:var(--sp-1);font-size:var(--fs-caption);font-weight:var(--fw-black);padding:var(--chip-py) var(--sp-2);border-radius:var(--r-pill);white-space:nowrap;font-variant-numeric:tabular-nums}
+.dl.up{background:var(--ok-soft);color:var(--ok)}.dl.dn{background:var(--bad-soft);color:var(--bad)}
+.kpi.hero{grid-row:span 2;background:var(--grad-money);color:var(--surface);box-shadow:var(--elev-float);padding:var(--sp-6);position:relative;overflow:hidden}
+.kpi.hero::before{content:"";position:absolute;left:0;right:0;top:0;height:var(--sp-1);background:var(--grad-brand)}
+.kpi.hero .lb{color:var(--line)}
+.kpi.hero .v{font-size:var(--fs-number);margin-top:var(--sp-2)}
+.kpi.hero .dl.up{background:rgba(255,255,255,.12);color:var(--surface)}
+.kpi.hero .meta{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-4);margin-top:var(--sp-5)}
+.kpi.hero .meta b{display:block;font-size:var(--fs-heading);line-height:1.2}
+.kpi.hero .meta span{font-size:var(--fs-caption);font-weight:var(--fw-medium);color:var(--line)}
+.prog{height:var(--bar-h);border-radius:var(--r-pill);background:rgba(255,255,255,.14);margin-top:var(--sp-2);overflow:hidden}
+.prog i{display:block;height:100%;border-radius:var(--r-pill);background:var(--grad-brand)}
+.kpi.hero .spk{width:100%;height:calc(var(--sp-8) * 2);margin-top:var(--sp-4)}
+.kpi.hero .spk .ln{stroke:var(--brand-hi);stroke-width:2.5}
+.kpi.hero .spk .ar{fill:url(#heroFill)}
+.kpi.hero .stp{stop-color:var(--brand)}
+.kpi.hero .note{font-size:var(--fs-caption);font-weight:var(--fw-medium);color:var(--line);margin-top:var(--sp-2)}
+.pair{font-size:var(--fs-caption);font-weight:var(--fw-bold);padding:var(--chip-py) var(--sp-2);border-radius:var(--r-pill)}
+.pair.best{background:var(--ok-soft);color:var(--ok)}.pair.worst{background:var(--bad-soft);color:var(--bad)}
+
+/* trend chart */
+.lg{display:flex;gap:var(--sp-4);flex-wrap:wrap;font-size:var(--fs-label);font-weight:var(--fw-bold);color:var(--ink)}
+.lg span{display:inline-flex;align-items:center;gap:var(--sp-2)}
+.lg i{display:inline-block;width:var(--sp-5);height:0;border-top:var(--bw) solid var(--brand-deep)}
+.lg i.pv{border-top-style:dashed;border-top-color:var(--muted)}
+.trend{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:calc(var(--sp-8) * 10) auto;column-gap:var(--sp-3)}
+.trend .ya{display:flex;flex-direction:column;justify-content:space-between;font-size:var(--fs-caption);font-weight:var(--fw-bold);color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.trend .ya span{transform:translateY(-50%)}.trend .ya span:last-child{transform:translateY(50%)}
+.plot{position:relative;border-bottom:var(--hair) solid var(--line)}
+.plot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.plot .gl{stroke:var(--divider);stroke-width:1;vector-effect:non-scaling-stroke}
+.plot .cur{fill:none;stroke:var(--brand-deep);stroke-width:3;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.plot .prv{fill:none;stroke:var(--muted);stroke-width:2;stroke-dasharray:6 5;vector-effect:non-scaling-stroke}
+.plot .fill{fill:url(#trendFill)}
+.plot .s1{stop-color:var(--brand)}
+.plot .tip{position:absolute;transform:translate(-50%,-100%);margin-top:calc(-1 * var(--sp-3));background:var(--ink);color:var(--surface);border-radius:var(--r-md);padding:var(--sp-2) var(--sp-3);font-size:var(--fs-caption);font-weight:var(--fw-medium);white-space:nowrap;box-shadow:var(--elev-float)}
+.plot .tip b{display:block;font-size:var(--fs-label);font-weight:var(--fw-black)}
+.plot .dot{position:absolute;width:var(--sp-3);height:var(--sp-3);border-radius:50%;background:var(--surface);border:var(--bw) solid var(--brand-deep);transform:translate(-50%,-50%)}
+.plot .dot.pv{border-color:var(--muted)}
+.plot .end{position:absolute;right:0;transform:translate(0,-50%);font-size:var(--fs-caption);font-weight:var(--fw-black);padding:var(--chip-py) var(--sp-2);border-radius:var(--r-pill);white-space:nowrap}
+.plot .end.c{background:var(--brand-soft);color:var(--brand-ink)}.plot .end.p{background:var(--divider);color:var(--muted)}
+.trend .xa{grid-column:2;display:flex;justify-content:space-between;font-size:var(--fs-caption);font-weight:var(--fw-bold);color:var(--muted);padding-top:var(--sp-2)}
+.sum{display:flex;gap:var(--sp-6);flex-wrap:wrap;margin-bottom:var(--sp-4)}
+.sum div{font-size:var(--fs-caption);font-weight:var(--fw-bold);color:var(--muted)}
+.sum b{display:block;font-size:var(--fs-heading);color:var(--ink);font-weight:var(--fw-black);font-variant-numeric:tabular-nums;letter-spacing:var(--track-tight)}
+
+/* funnel */
+.fn{display:flex;flex-direction:column}
+.fs{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:var(--sp-3)}
+.fs .nm{font-size:var(--fs-label);font-weight:var(--fw-bold)}
+.fs .ct{font-size:var(--fs-title);text-align:right}
+.fs .tr{grid-column:1 / -1;height:calc(var(--sp-8) + var(--sp-1));background:var(--page);border-radius:var(--r-sm);margin-top:var(--sp-1);overflow:hidden}
+.fs .tr i{display:block;height:100%;border-radius:var(--r-sm);background:var(--navy)}
+.fs:last-of-type .tr i{background:var(--grad-brand)}
+.cv{display:flex;align-items:center;gap:var(--sp-2);padding:var(--sp-2) 0 var(--sp-2) var(--sp-3);margin-left:var(--sp-3);border-left:var(--bw) dashed var(--line);font-size:var(--fs-caption);font-weight:var(--fw-medium);color:var(--muted)}
+.cv b{font-size:var(--fs-caption);font-weight:var(--fw-black);color:var(--ink);background:var(--divider);padding:var(--chip-py) var(--sp-2);border-radius:var(--r-pill);font-variant-numeric:tabular-nums}
+.fnote{font-size:var(--fs-caption);color:var(--muted);font-weight:var(--fw-medium);margin-top:var(--sp-4);padding-top:var(--sp-3);border-top:var(--hair) solid var(--divider)}
+
+/* ranked bar list */
+.bl{display:flex;flex-direction:column;gap:var(--sp-3)}
+.br{display:grid;grid-template-columns:var(--sp-6) minmax(0,1fr) auto;align-items:center;column-gap:var(--sp-3);row-gap:var(--sp-1)}
+.br .rk{grid-row:1 / 3;font-size:var(--fs-caption);font-weight:var(--fw-black);color:var(--muted);text-align:center;font-variant-numeric:tabular-nums}
+.br .nm{grid-column:2 / -1;font-size:var(--fs-label);font-weight:var(--fw-bold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.br .nm span{color:var(--muted);font-weight:var(--fw-medium)}
+.br .pc{font-size:var(--fs-label);text-align:right}
+.br .tk{grid-column:2;grid-row:2;height:var(--sp-2);border-radius:var(--r-pill);background:var(--divider);position:relative;overflow:visible}
+.br .pc{grid-column:3;grid-row:2}
+.br .tk i{display:block;height:100%;border-radius:var(--r-pill)}
+.br .tk::after{ /* 100% of plan on a 0-120% scale */content:"";position:absolute;top:calc(-1 * var(--sp-1));bottom:calc(-1 * var(--sp-1));left:83.33%;border-left:var(--bw) solid var(--ink)}
+.b-ok{background:var(--ok)}.b-watch{background:var(--warn)}.b-behind{background:var(--hot)}.b-crit{background:var(--bad)}
+.gap{display:flex;align-items:center;gap:var(--sp-2);font-size:var(--fs-caption);font-weight:var(--fw-bold);color:var(--muted);padding:var(--sp-1) 0}
+.gap::before,.gap::after{content:"";flex:1;border-top:var(--hair) dashed var(--line)}
+
+/* status chips */
+.st{display:inline-flex;align-items:center;gap:var(--sp-1);font-size:var(--fs-caption);font-weight:var(--fw-black);padding:var(--chip-py) var(--sp-2);border-radius:var(--r-pill);white-space:nowrap}
+.st.ok{background:var(--ok-soft);color:var(--ok)}.st.watch{background:var(--warn-soft);color:var(--warn)}.st.behind{background:var(--hot-soft);color:var(--hot)}.st.crit{background:var(--bad-soft);color:var(--bad)}.st.none{background:var(--divider);color:var(--muted)}
+.st.re{background:var(--ink);color:var(--surface)}.tbl .who .st.re{color:var(--surface);margin-top:var(--sp-1);font-weight:var(--fw-black)}
+
+/* donut */
+.dn-wrap{display:flex;align-items:center;gap:var(--sp-4)}
+.donut{flex:none;width:calc(var(--sp-8) * 4);height:calc(var(--sp-8) * 4);position:relative}
+.donut svg{width:100%;height:100%;transform:rotate(-90deg)}
+.donut circle{fill:none;stroke-width:5}
+.donut .tr{stroke:var(--divider)}.donut .s-ysp{stroke:var(--navy)}.donut .s-rsm{stroke:var(--brand)}.donut .s-web{stroke:var(--cold)}
+.donut .ctr{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.donut .ctr b{font-size:var(--fs-body);line-height:1.2}
+.donut .ctr span{font-size:var(--fs-caption);font-weight:var(--fw-bold);color:var(--muted)}
+.dlg{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--sp-3)}
+.dlg div{display:grid;grid-template-columns:var(--sp-3) minmax(0,1fr);align-items:center;column-gap:var(--sp-2)}
+.dlg i{width:var(--sp-3);height:var(--sp-3);border-radius:var(--r-sm)}
+.dlg .k-ysp{background:var(--navy)}.dlg .k-rsm{background:var(--brand)}.dlg .k-web{background:var(--cold)}
+.dlg b{font-size:var(--fs-label);font-weight:var(--fw-bold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.dlg small{grid-column:2 / -1;font-size:var(--fs-caption);color:var(--muted);font-weight:var(--fw-medium);font-variant-numeric:tabular-nums}.dlg small em{font-style:normal;font-weight:var(--fw-black);color:var(--ink)}
+
+/* map card */
+.map{position:relative;border-radius:var(--r-md);overflow:hidden;background:var(--cold-soft);aspect-ratio:4 / 3}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map .land{fill:var(--page);stroke:none}
+.map .state{fill:var(--surface);stroke:var(--muted);stroke-width:1.5;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.map .dist{fill:none;stroke:var(--line);stroke-width:1;stroke-dasharray:4 3;vector-effect:non-scaling-stroke}
+.map .rd-c{fill:none;stroke:var(--line);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.map .rd{fill:none;stroke:var(--warn-soft);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.map .rv{fill:none;stroke:var(--cold-soft);stroke-width:2.5;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.map .town{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:var(--sp-1);font-size:var(--fs-caption);font-weight:var(--fw-bold);color:var(--muted);white-space:nowrap;text-shadow:0 0 var(--sp-1) var(--surface),0 0 var(--sp-1) var(--surface)}
+.map .town::before{content:"";width:var(--sp-1);height:var(--sp-1);border-radius:50%;background:var(--muted)}
+.map .sea{position:absolute;font-size:var(--fs-caption);font-weight:var(--fw-medium);font-style:italic;color:var(--cold)}
+.map .nb{position:absolute;transform:translate(-50%,-50%);font-size:var(--fs-caption);font-weight:var(--fw-medium);font-style:italic;color:var(--muted);white-space:nowrap}
+.pin.dn{transform:translate(-50%,calc(-1 * var(--sp-1)));flex-direction:column-reverse}
+.pin.rt{transform:translate(calc(-1 * var(--sp-1)),-50%);flex-direction:row-reverse}
+.pin.rt .stem{width:var(--sp-3);height:var(--bw)}
+.pin.lf{transform:translate(calc(-100% + var(--sp-1)),-50%);flex-direction:row}
+.pin.lf .stem{width:var(--sp-3);height:var(--bw)}
+.pin{position:absolute;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center}
+.pin .lbl{display:flex;align-items:center;gap:var(--sp-2);background:var(--surface);border-radius:var(--r-md);padding:var(--sp-1) var(--sp-3) var(--sp-1) var(--sp-2);box-shadow:var(--elev-float);font-size:var(--fs-caption);font-weight:var(--fw-bold);white-space:nowrap}
+.pin .lbl b{display:block;font-weight:var(--fw-black);line-height:1.25}.pin .lbl small{display:block;font-size:var(--fs-caption);font-weight:var(--fw-bold);color:var(--muted);line-height:1.25}
+.pin .g{width:var(--sp-5);height:var(--sp-5);border-radius:50%;display:grid;place-items:center;color:var(--surface);font-size:var(--fs-caption);font-weight:var(--fw-black);line-height:1}
+.pin .stem{width:var(--bw);height:var(--sp-3);background:var(--ink)}
+.pin .foot{width:var(--sp-2);height:var(--sp-2);border-radius:50%;background:var(--ink);box-shadow:0 0 0 var(--bw) var(--surface)}
+.g.ok{background:var(--ok)}.g.watch{background:var(--warn)}.g.behind{background:var(--hot)}.g.crit{background:var(--bad)}
+.zoom{position:absolute;right:var(--sp-3);top:var(--sp-3);display:flex;flex-direction:column;background:var(--surface);border-radius:var(--r-md);box-shadow:var(--elev-float);overflow:hidden}
+.zoom span{width:var(--tap);height:var(--tap);display:grid;place-items:center;font-size:var(--fs-title);font-weight:var(--fw-black);color:var(--ink)}
+.zoom span+span{border-top:var(--hair) solid var(--divider)}
+.osm{position:absolute;right:0;bottom:0;background:rgba(255,255,255,.85);font-size:var(--fs-caption);font-weight:var(--fw-medium);color:var(--muted);padding:var(--chip-py) var(--sp-2);border-top-left-radius:var(--r-sm)}
+.mlg{position:absolute;left:var(--sp-3);bottom:var(--sp-3);background:var(--surface);border-radius:var(--r-md);box-shadow:var(--elev-float);padding:var(--sp-3);display:flex;flex-direction:column;gap:var(--sp-1);font-size:var(--fs-caption);font-weight:var(--fw-bold)}
+.mlg em{font-style:normal;font-weight:var(--fw-black);color:var(--ink);margin-bottom:var(--sp-1)}
+.mlg span{display:flex;align-items:center;gap:var(--sp-2);color:var(--ink)}
+.mlg .g{width:var(--sp-5);height:var(--sp-5);font-size:var(--fs-caption)}
+.mlg .g.none{background:var(--muted)}
+.mrule{font-size:var(--fs-caption);font-weight:var(--fw-medium);color:var(--muted);margin-top:var(--sp-3)}
+.mrule b{color:var(--ink)}
+
+/* table */
+.tbl{width:100%;border-collapse:collapse;font-size:var(--fs-label);table-layout:fixed}
+.tbl .pce{display:block;font-size:var(--fs-caption);font-weight:var(--fw-bold);color:var(--muted);margin-top:var(--sp-1)}
+.tbl .dl.sm{display:flex;width:max-content;margin:var(--sp-1) 0 0 auto}
+.tbl th{text-align:left;font-size:var(--fs-caption);font-weight:var(--fw-bold);color:var(--muted);padding:0 var(--sp-3) var(--sp-3);border-bottom:var(--hair) solid var(--line);white-space:nowrap}
+.tbl td{padding:var(--sp-4) var(--sp-3);border-bottom:var(--hair) solid var(--divider);vertical-align:middle;white-space:nowrap}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .r{text-align:right}
+.tbl td b{font-weight:var(--fw-black)}
+.tbl .who span{display:block;width:max-content;font-size:var(--fs-caption);color:var(--muted);font-weight:var(--fw-medium)}
+.tbl .who .vac{color:var(--bad);font-weight:var(--fw-bold)}
+.ib{display:flex;align-items:center;gap:var(--sp-2)}
+.ib .tk{flex:1;min-width:var(--sp-8);height:var(--sp-2);border-radius:var(--r-pill);background:var(--divider);overflow:hidden}
+.ib .tk i{display:block;height:100%;border-radius:var(--r-pill);background:var(--navy)}
+.ib small{font-size:var(--fs-caption);color:var(--muted);font-weight:var(--fw-bold);font-variant-numeric:tabular-nums}
+.hotn{display:inline-flex;align-items:center;gap:var(--sp-1);font-weight:var(--fw-black);font-variant-numeric:tabular-nums}
+.hotn i{font-style:normal;color:var(--hot)}
+.tbl tr.wk td{background:var(--bad-soft)}
+.tbl tr.wk td:first-child{border-radius:var(--r-md) 0 0 var(--r-md)}.tbl tr.wk td:last-child{border-radius:0 var(--r-md) var(--r-md) 0}
+
+/* hot lists */
+.hl{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-3)}
+.hl div{border-radius:var(--r-md);padding:var(--sp-4)}
+.hl .s{background:var(--ok-soft)}.hl .w{background:var(--bad-soft)}
+.hl small{display:block;font-size:var(--fs-caption);font-weight:var(--fw-bold)}
+.hl .s small{color:var(--ok)}.hl .w small{color:var(--bad)}
+.hl b{display:block;font-size:var(--fs-number);line-height:1.2;margin-top:var(--sp-1)}
+.hl span{font-size:var(--fs-label);font-weight:var(--fw-bold)}
+.btn{display:flex;align-items:center;justify-content:center;gap:var(--sp-2);min-height:var(--btn-h);border-radius:var(--r-md);font-weight:var(--fw-black);font-size:var(--fs-label);margin-top:var(--sp-4);background:var(--grad-brand);color:var(--on-brand);box-shadow:var(--elev-brand);border:0;font-family:inherit;width:100%}
+
+.stack{display:flex;flex-direction:column;gap:var(--sp-6);min-width:0}.stack .card{flex:1}
+.tbl tfoot td{border-top:var(--bw) solid var(--line);border-bottom:0;padding-top:var(--sp-4)}
+.foot-note{margin-top:var(--sp-6);font-size:var(--fs-caption);font-weight:var(--fw-medium);color:var(--muted);display:flex;gap:var(--sp-4);flex-wrap:wrap;justify-content:space-between}
+.foot-note b{color:var(--ink)}
+
+/* date-range picker popover (spec example) */
+.pop{background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--elev-float);padding:var(--sp-4);display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--sp-5);margin-top:var(--sp-2);width:calc(var(--sp-8) * 18)}
+.pre{display:flex;flex-direction:column;gap:var(--sp-1);border-right:var(--hair) solid var(--divider);padding-right:var(--sp-4)}
+.pre span{min-height:var(--tap);display:flex;align-items:center;padding:0 var(--sp-3);border-radius:var(--r-md);font-size:var(--fs-label);font-weight:var(--fw-bold);white-space:nowrap}
+.pre span.on{background:var(--brand-soft);color:var(--brand-ink)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:var(--sp-1);font-size:var(--fs-caption);font-weight:var(--fw-bold);text-align:center;font-variant-numeric:tabular-nums}
+.cal .mh{grid-column:1 / -1;text-align:left;font-size:var(--fs-label);font-weight:var(--fw-black);padding-bottom:var(--sp-1)}
+.cal .wd{color:var(--muted)}
+.cal span{display:grid;place-items:center;height:var(--sp-8);border-radius:var(--r-sm)}
+.cal .in{background:var(--brand-soft);color:var(--brand-ink)}.cal .ed{background:var(--grad-brand);color:var(--on-brand)}.cal .cp{background:var(--divider);color:var(--muted)}.cal .fu{color:var(--line)}
+.pfoot{grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);border-top:var(--hair) solid var(--divider);padding-top:var(--sp-3);font-size:var(--fs-label);font-weight:var(--fw-bold)}
+.pfoot .btn{width:auto;margin:0;padding:0 var(--sp-5)}
+.ex{padding:var(--sp-6)}
+  # page-only CSS (search, bell, below-1280): kept out of the spec part examples, which never show them
+/* universal search (owner approved f2923f9ad): on every console page */
+.gs{position:relative;flex:none}.gs.open{z-index:40;border-radius:var(--r-lg);box-shadow:0 0 0 var(--bw) var(--brand),var(--elev-float)}.gs.open::before{content:"";position:fixed;inset:0;background:rgba(11,27,51,.45);z-index:-1;pointer-events:none}
+.gsf{display:flex;align-items:center;gap:var(--sp-3);min-height:calc(var(--tap) + 2 * var(--sp-1));width:calc(var(--sp-8) * 16);padding:var(--sp-1);border-radius:var(--r-lg);background:var(--surface);box-shadow:inset 0 0 0 var(--hair) var(--line),var(--elev-card);font-size:var(--fs-label);font-weight:var(--fw-medium);color:var(--muted)}
+.gsf svg{flex:none;width:var(--ic-sm);height:var(--ic-sm);color:var(--ink)}
+.gsf .q{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink);font-weight:var(--fw-bold);font-size:var(--fs-body)}
+.gsf .q i{display:inline-block;width:var(--bw);height:var(--fs-body);background:var(--brand-deep);vertical-align:middle;margin-left:var(--hair)}
+.gsf .cat{display:inline-flex;align-items:center;gap:var(--sp-1);align-self:center;min-height:var(--tap);margin:0;padding:0 var(--sp-3);border-radius:var(--r-sm);background:var(--divider);color:var(--ink);font-weight:var(--fw-black);font-size:var(--fs-label);border:0;font-family:inherit;white-space:nowrap}
+.gsf .cat svg{width:var(--sp-4);height:var(--sp-4)}
+.gsf .go{flex:none;display:grid;place-items:center;width:var(--tap);height:var(--tap);border-radius:var(--r-sm);background:var(--grad-brand);color:var(--on-brand);border:0}
+.gsf .go svg{color:var(--on-brand)}
+.gsf kbd{font-family:inherit;font-size:var(--fs-caption);font-weight:var(--fw-black);color:var(--muted);background:var(--divider);border-radius:var(--r-sm);padding:var(--chip-py) var(--sp-2)}
+.gs.open .gsf{border-radius:var(--r-lg) var(--r-lg) 0 0;box-shadow:none}
+.sugg{position:absolute;left:0;right:0;top:100%;background:var(--surface);border-radius:0 0 var(--r-lg) var(--r-lg);box-shadow:0 var(--bw) 0 0 var(--brand),var(--bw) 0 0 0 var(--brand),calc(-1 * var(--bw)) 0 0 0 var(--brand);padding:var(--sp-2) var(--sp-2) var(--sp-3);border-top:var(--hair) solid var(--divider);z-index:30;max-height:calc(var(--sp-8) * 20);overflow:auto}
+.sugg.inl{position:relative;top:auto}.sugg .gh2 span+span{color:var(--brand-ink);font-weight:var(--fw-black)}.gsf .clr{flex:none;display:grid;place-items:center;width:var(--tap);height:var(--tap);border:0;border-radius:var(--r-md);background:none;color:var(--muted)}.gsf .clr svg{color:var(--muted)}
+.sugg .gh2{display:flex;justify-content:space-between;align-items:baseline;font-size:var(--fs-caption);font-weight:var(--fw-bold);color:var(--ink);padding:var(--sp-2) var(--sp-3) var(--sp-1)}
+.sg{display:grid;grid-template-columns:var(--sp-8) minmax(0,1fr) auto;align-items:center;gap:var(--sp-3);min-height:var(--tap);padding:var(--sp-1) var(--sp-3);border-radius:var(--r-sm);font-size:var(--fs-label);font-weight:var(--fw-medium);color:var(--ink)}
+.sg[aria-selected="true"]{background:var(--brand-soft);box-shadow:inset var(--dot) 0 0 var(--brand)}
+.sg .ti{width:var(--sp-8);height:var(--sp-8);border-radius:var(--r-sm);display:grid;place-items:center;font-size:var(--fs-caption);font-weight:var(--fw-black);background:var(--divider);color:var(--muted)}
+.sg .ti svg{width:var(--sp-4);height:var(--sp-4)}
+.sg .ti.f{background:var(--cold-soft);color:var(--cold)}.sg .ti.y{background:var(--brand-soft);color:var(--brand-ink)}
+.sg span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sg mark{background:none;color:var(--ink);font-weight:var(--fw-black)}
+.sg small{display:block;font-size:var(--fs-caption);color:var(--muted);font-weight:var(--fw-medium);overflow:hidden;text-overflow:ellipsis}
+.sg .ph2{font-size:var(--fs-caption);font-weight:var(--fw-bold);color:var(--muted);font-variant-numeric:tabular-nums}
+.sall{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);min-height:var(--tap);margin-top:var(--sp-1);padding:0 var(--sp-3);border-top:var(--hair) solid var(--divider);font-size:var(--fs-label);font-weight:var(--fw-black);color:var(--brand-ink)}
+.sall kbd,.skeys kbd{font-family:inherit;font-size:var(--fs-caption);font-weight:var(--fw-black);color:var(--muted);background:var(--divider);border-radius:var(--r-sm);padding:var(--chip-py) var(--sp-2)}
+.skeys{display:flex;gap:var(--sp-4);font-size:var(--fs-caption);font-weight:var(--fw-medium);color:var(--muted);padding:var(--sp-2) var(--sp-3) var(--sp-1)}
+
+/* notifications bell (element 18, owner YES 1-Dec): top right of the console bar, on every page */
+.bell{position:relative;flex:none;display:grid;place-items:center;width:calc(var(--tap) + 2 * var(--sp-1));height:calc(var(--tap) + 2 * var(--sp-1));border-radius:var(--r-lg);background:var(--surface);box-shadow:inset 0 0 0 var(--hair) var(--line),var(--elev-card);color:var(--ink);border:0}
+.bell svg{width:var(--ic-sm);height:var(--ic-sm)}
+.bell .bn{position:absolute;top:calc(-1 * var(--sp-1));right:calc(-1 * var(--sp-1));min-width:var(--sp-5);height:var(--sp-5);padding:0 var(--sp-1);border-radius:var(--r-pill);background:var(--bad);color:var(--surface);font-size:var(--fs-caption);font-weight:var(--fw-black);display:grid;place-items:center;box-shadow:0 0 0 var(--bw) var(--page)}
+.bell[aria-expanded="true"]{box-shadow:0 0 0 var(--bw) var(--brand),var(--elev-card)}
+/* below the console plate (--bp-console 1280px): from 1024 the rail becomes icons and cards stack */
+@media (max-width:79.99em){   /* 1279px: below --bp-console; CSS vars cannot sit in a media query */
+.app{grid-template-columns:calc(var(--tap) + 2 * var(--sp-3) + 2 * var(--sp-2)) minmax(0,1fr)}
+.side{padding:var(--sp-5) var(--sp-2);align-items:stretch}
+.side .brand{padding:0 0 var(--sp-6);justify-content:center}.side .brand>div:last-child{display:none}
+.side a{font-size:0;justify-content:center;padding:0;position:relative;gap:0;border-radius:var(--r-lg)}
+.side a svg{width:var(--ic-md);height:var(--ic-md)}
+.side a .ct{position:absolute;top:0;right:0;margin:0;font-size:var(--fs-caption);line-height:1.4;background:var(--bad)}
+.side .foot{justify-content:center;padding:var(--sp-3) 0 0}.side .foot>div:last-child{display:none}
+.main{padding:var(--sp-6)}
+.tiles>.kpi{grid-column:span 6}.tiles>.kpi.hero{grid-column:span 12;grid-row:auto}
+.grid>.c4,.grid>.c5,.grid>.c7,.grid>.c8{grid-column:span 12}
+.grid>.c4.stack{flex-direction:row}.grid>.c4.stack>.card{flex:1 1 0}
+.gsf{width:calc(var(--sp-8) * 12)}
+}
+/* phone width: the phone layout: rail becomes a bottom tab bar, tables read as lists */
+@media (max-width:37.49em){   /* 599px */
+.app{display:block;padding-bottom:calc(var(--tabbar) + var(--sp-4))}
+.side{position:fixed;inset:auto 0 0 0;top:auto;height:var(--tabbar);z-index:50;flex-direction:row;justify-content:space-around;align-items:center;padding:0 var(--sp-2);gap:0}
+.side .brand,.side .foot{display:none}
+.side a{flex:1;min-width:var(--tap);height:var(--tap);font-size:0}
+.main{padding:var(--sp-4) var(--gutter)}
+.top{flex-direction:column;align-items:stretch;gap:var(--sp-3)}.top h1{font-size:var(--fs-heading)}
+.tools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--sp-2)}.tools>.gs{grid-column:1 / -1}.tools .gsf{width:100%}
+.tools .drp{min-width:0}.tools .cmp{grid-column:1 / -1}
+.tiles{gap:var(--sp-3)}.tiles>.kpi,.tiles>.kpi.hero{grid-column:span 12}
+.grid{gap:var(--sp-4)}.grid>.c4.stack{flex-direction:column}
+.card{padding:var(--sp-4)}
+.hd{flex-wrap:wrap}
+.tbl,.tbl tbody,.tbl tfoot,.tbl tr,.tbl td{display:block;width:100%}
+.tbl colgroup,.tbl thead{display:none}
+.tbl tr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--sp-3);padding:var(--sp-3) 0;border-bottom:var(--hair) solid var(--divider)}
+.tbl td{border:0;padding:var(--sp-1) 0;white-space:normal}.tbl td.r{text-align:right}
+.tbl td:nth-child(3){grid-column:1 / -1}
+.trend{grid-template-rows:calc(var(--sp-8) * 7) auto}
+.sum{gap:var(--sp-4)}
+.dn-wrap{flex-direction:column;align-items:flex-start}
+.foot-note{flex-direction:column}
+.top{position:relative}.top>div:first-child{padding-right:calc(var(--tap) + var(--sp-4))}.tools .bell{position:absolute;top:0;right:0}
+.map .mlg,.map .town,.map .nb,.map .sea,.map .zoom{display:none}
+.map .pin .lbl{padding:var(--sp-1)}.map .pin .lbl>span:last-child{display:none}
+}
+</style></head><body><div class="app"><nav class="side" aria-label="Console"><div class="brand"><div class="mark">Y</div><div><b>YASHHO Success Partner</b><span>Karnataka console</span></div></div><a href="#" class="on" aria-current="page"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 13h6V4H4zm0 7h6v-5H4zm10 0h6v-9h-6zm0-16v5h6V4z"/></svg>State</a><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 4h18l-7 9v6l-4 2v-8z"/></svg>Funnel</a><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4zM10 21h4"/></svg>Alerts<span class=ct>6</span></a><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8M20 12v7a2 2 0 01-2 2H6a2 2 0 01-2-2V5a2 2 0 012-2h9"/></svg>Decisions<span class=ct>7</span></a><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg>Territories</a><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0M16 4.5a3.5 3.5 0 010 7M18 14a5.5 5.5 0 013.5 6"/></svg>Team</a><div class="foot"><div class="av">CE</div><div><b>CEO</b><span>Head Office</span></div></div></nav><main class="main"><header class="top"><div><h1>Leadership · Karnataka</h1><div class="sub">The morning view · <b>Updated 10 AM</b> · next 1 PM · billings include GST</div></div><div class="tools"><div class="gs" role="search"><div class="gsf" role="combobox" aria-expanded="false" aria-label="Universal search"><button class="cat" aria-haspopup="listbox" aria-label="Category: All. Families, YSPs, Regions and units, Institutions, Decisions, Cases — only those you may see">All<svg style="transform:rotate(90deg)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><span class="q" style="color:var(--muted);font-weight:var(--fw-medium);font-size:var(--fs-label)">Families, YSPs, regions or last 4 phone digits</span><kbd aria-label="Press slash to search">/</kbd><button class="go" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></button></div></div><button class="drp" aria-haspopup="dialog" aria-label="Date range: December 2026 so far, compared with the equal previous window"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>December 2026 so far<small>1–26 Dec · vs 1–26 Nov</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><span class="cmp" role="switch" aria-checked="true"><span class="sw"></span>Compare to previous period</span><button class="bell" aria-haspopup="dialog" aria-expanded="false" aria-label="Notifications: 4 unread"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4zM10 21h4"/></svg><span class="bn" aria-hidden="true">4</span></button></div></header><div class="chips"><span class="lab">Campaign</span><span class="fc on" role="radio" aria-checked="true">All</span><span class="fc" role="radio" aria-checked="false">A campaign <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></span><span class="fc" role="radio" aria-checked="false">No campaign</span><span class="sep"></span><span class="tag" title="Figures not in storyboard lead:1 / lead:3 are samples; listed in the footer">● Sample figures</span></div><section class="tiles" aria-label="Scorecards"><div class="kpi hero"><div class="lb">Total billings<span class="dl up">▲ 8.9% vs prev.</span></div><div class="v num">₹1.59 Cr</div><div class="note">3,184 sales of 10,000 this month · pace 9% behind</div><div class="prog" role="img" aria-label="3,184 of 10,000 sales, 32%"><i style="width:32%"></i></div><svg class="spk" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="heroFill" x1="0" y1="0" x2="0" y2="1"><stop class="stp" offset="0" stop-opacity=".45"/><stop class="stp" offset="1" stop-opacity="0"/></linearGradient></defs><polygon class="ar" points="0,60 0.00,57.75 4.00,55.30 8.00,51.83 12.00,49.75 16.00,47.40 20.00,46.85 24.00,46.34 28.00,43.74 32.00,41.49 36.00,38.42 40.00,36.36 44.00,34.81 48.00,34.17 52.00,32.65 56.00,30.74 60.00,28.15 64.00,24.72 68.00,21.09 72.00,18.68 76.00,18.09 80.00,16.30 84.00,14.51 88.00,10.77 92.00,7.96 96.00,5.78 100.00,4.21 100,60"/><polyline class="ln" points="0.00,57.75 4.00,55.30 8.00,51.83 12.00,49.75 16.00,47.40 20.00,46.85 24.00,46.34 28.00,43.74 32.00,41.49 36.00,38.42 40.00,36.36 44.00,34.81 48.00,34.17 52.00,32.65 56.00,30.74 60.00,28.15 64.00,24.72 68.00,21.09 72.00,18.68 76.00,18.09 80.00,16.30 84.00,14.51 88.00,10.77 92.00,7.96 96.00,5.78 100.00,4.21"/></svg><div class="meta"><div><b class="num">310 / 400</b><span>YSP areas active</span></div><div><b class="num">7</b><span>Decisions waiting</span></div></div></div><div class="kpi"><div class="lb">Best region<span class="dl up" aria-label="Up 5.2%, better">▲ 5.2%</span></div><div class="v num">₹7.40 L</div><div class="who">Bengaluru Central <span>· Anil</span></div><div class="ft"><small><span class="pair best">Best</span> 148 / 250 sold</small><svg class="spk" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><polygon class="ar" points="0,30 0.0,25.3 7.7,22.8 15.4,23.0 23.1,19.6 30.8,15.8 38.5,20.5 46.2,26.0 53.8,19.1 61.5,20.9 69.2,23.0 76.9,13.8 84.6,12.4 92.3,5.5 100.0,4.0 100,30"/><polyline class="ln" points="0.0,25.3 7.7,22.8 15.4,23.0 23.1,19.6 30.8,15.8 38.5,20.5 46.2,26.0 53.8,19.1 61.5,20.9 69.2,23.0 76.9,13.8 84.6,12.4 92.3,5.5 100.0,4.0"/></svg></div></div><div class="kpi"><div class="lb">Worst region<span class="dl dn" aria-label="Down 11.4%, worse">▼ 11.4%</span></div><div class="v num">₹2.05 L</div><div class="who">Region 28 <span>· RSM seat vacant</span></div><div class="ft"><small><span class="pair worst">Worst</span> 41 / 250 sold</small><svg class="spk dn" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><polygon class="ar" points="0,30 0.0,4.0 7.7,7.6 15.4,9.2 23.1,12.4 30.8,16.3 38.5,17.8 46.2,15.8 53.8,14.5 61.5,13.5 69.2,16.3 76.9,16.9 84.6,19.3 92.3,22.4 100.0,26.0 100,30"/><polyline class="ln" points="0.0,4.0 7.7,7.6 15.4,9.2 23.1,12.4 30.8,16.3 38.5,17.8 46.2,15.8 53.8,14.5 61.5,13.5 69.2,16.3 76.9,16.9 84.6,19.3 92.3,22.4 100.0,26.0"/></svg></div></div><div class="kpi"><div class="lb">Best YSP unit<span class="dl up" aria-label="Up 3.1%, better">▲ 3.1%</span></div><div class="v num">₹1.20 L</div><div class="who">Tiptur <span>· KA-R11-U01</span></div><div class="ft"><small><span class="pair best">Best</span> of 400 units</small><svg class="spk" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><polygon class="ar" points="0,30 0.0,26.0 7.7,23.6 15.4,20.9 23.1,17.2 30.8,14.8 38.5,11.2 46.2,13.5 53.8,12.9 61.5,9.2 69.2,7.4 76.9,4.0 84.6,5.7 92.3,5.1 100.0,6.0 100,30"/><polyline class="ln" points="0.0,26.0 7.7,23.6 15.4,20.9 23.1,17.2 30.8,14.8 38.5,11.2 46.2,13.5 53.8,12.9 61.5,9.2 69.2,7.4 76.9,4.0 84.6,5.7 92.3,5.1 100.0,6.0"/></svg></div></div><div class="kpi"><div class="lb">Worst YSP unit<span class="dl dn" aria-label="Down 6.0%, worse">▼ 6.0%</span></div><div class="v num">₹0.15 L</div><div class="who">Pavagada <span>· KA-R11-U04</span></div><div class="ft"><small><span class="pair worst">Worst</span> of 400 units</small><svg class="spk dn" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><polygon class="ar" points="0,30 0.0,6.8 7.7,4.0 15.4,6.0 23.1,11.1 30.8,20.0 38.5,19.4 46.2,21.5 53.8,19.6 61.5,23.1 69.2,21.0 76.9,26.0 84.6,23.4 92.3,21.9 100.0,24.9 100,30"/><polyline class="ln" points="0.0,6.8 7.7,4.0 15.4,6.0 23.1,11.1 30.8,20.0 38.5,19.4 46.2,21.5 53.8,19.6 61.5,23.1 69.2,21.0 76.9,26.0 84.6,23.4 92.3,21.9 100.0,24.9"/></svg></div></div></section><section class="grid" aria-label="Charts"><div class="card c8"><div class="hd"><div><h2>Billings by region</h2><p>4 of 40 shown · sorted by billings · tap a region, unit or family to drill down</p></div><a class="lk" href="#">Open all 40</a></div><table class="tbl"><colgroup><col style="width:30%"><col style="width:17%"><col style="width:25%"><col style="width:16%"><col style="width:12%"></colgroup><thead><tr><th>Region · RSM</th><th class="r">Billings</th><th>Sales against plan</th><th>Band</th><th class="r">Hot today</th></tr></thead><tbody><tr><td class="who"><b>Bengaluru Central</b><span>Anil</span></td><td class="r"><b class="num">₹7,40,250</b><span class="dl up sm">▲ 5.2%</span></td><td><div class="ib"><div class="tk"><i style="width:59%"></i></div><small>148 / 250</small></div></td><td><span class="st ok">✓ On track</span><span class="pce">112% of pace</span></td><td class="r"><span class="hotn"><i>▲</i>52</span></td></tr><tr><td class="who"><b>Tumakuru West–North</b><span>Suresh</span></td><td class="r"><b class="num">₹7,10,400</b><span class="dl up sm">▲ 2.4%</span></td><td><div class="ib"><div class="tk"><i style="width:57%"></i></div><small>142 / 250</small></div></td><td><span class="st watch">! Watch</span><span class="pce">91% of pace</span></td><td class="r"><span class="hotn"><i>▲</i>39</span></td></tr><tr><td class="who"><b>Mysuru</b><span>Kavitha</span></td><td class="r"><b class="num">₹6,95,120</b><span class="dl up sm">▲ 7.9%</span></td><td><div class="ib"><div class="tk"><i style="width:56%"></i></div><small>139 / 250</small></div></td><td><span class="st ok">✓ On track</span><span class="pce">104% of pace</span></td><td class="r"><span class="hotn"><i>▲</i>64</span></td></tr><tr class=wk><td class="who"><b>Region 28</b><span class="vac">RSM seat vacant</span><span class="st re">Needs reinforcement</span></td><td class="r"><b class="num">₹2,05,300</b><span class="dl dn sm">▼ 11.4%</span></td><td><div class="ib"><div class="tk"><i style="width:16%"></i></div><small>41 / 250</small></div></td><td><span class="st crit">■ Critical</span><span class="pce">54% of pace</span></td><td class="r"><span class="hotn"><i>▲</i>3</span></td></tr></tbody><tfoot><tr><td class="who"><b>Whole state</b><span>40 regions</span></td><td class="r"><b class="num">₹1,59,24,600</b><span class="dl up sm">▲ 8.9%</span></td><td><div class="ib"><div class="tk"><i style="width:32%"></i></div><small>3,184 / 10,000</small></div></td><td><span class="st watch">! Watch</span><span class="pce">91% of pace</span></td><td class="r"><span class="hotn"><i>▲</i>1,240</span></td></tr></tfoot></table></div><div class="c4 stack"><div class="card "><div class="hd"><div><h2>Today’s hot lists</h2><p>Hot families per region, strongest and weakest</p></div></div><div class="hl"><div class="s"><small>Strongest</small><b class="num">64</b><span>Mysuru</span></div><div class="w"><small>Weakest</small><b class="num">3</b><span>Region 28</span></div></div><button class="btn">Open Region 28</button></div><div class="card "><div class="hd"><div><h2>Billings by channel</h2><p>Whose link the sale came through</p></div></div><div class="dn-wrap"><div class="donut" role="img" aria-label="YSP links 61%, RSM links 24%, YASHHO direct 15%"><svg viewBox="0 0 42 42"><circle class="tr" cx="21" cy="21" r="15.9155"/><circle class="s-ysp" cx="21" cy="21" r="15.9155" pathLength="100" stroke-dasharray="60.2 39.8" stroke-dashoffset="0"/><circle class="s-rsm" cx="21" cy="21" r="15.9155" pathLength="100" stroke-dasharray="23.2 76.8" stroke-dashoffset="-61"/><circle class="s-web" cx="21" cy="21" r="15.9155" pathLength="100" stroke-dasharray="14.2 85.8" stroke-dashoffset="-85"/></svg><div class="ctr"><b class="num">₹1.59 Cr</b><span>total</span></div></div><div class="dlg"><div><i class="k-ysp"></i><b>YSP links</b><small><em>61%</em> · ₹97.00 L</small></div><div><i class="k-rsm"></i><b>RSM links</b><small><em>24%</em> · ₹38.20 L</small></div><div><i class="k-web"></i><b>Website direct</b><small><em>15%</em> · ₹23.80 L</small></div></div></div></div></div><div class="card c8"><div class="hd"><div><h2>Billings, day by day</h2><p>Running total this window against the same days last month</p></div><div class="lg"><span><i></i>1–26 Dec 2026</span><span><i class="pv"></i>1–26 Nov 2026</span></div></div><div class="sum"><div>This window<b>₹1.59 Cr</b></div><div>Previous period<b>₹1.46 Cr</b></div><div>Change<b><span class="dl up">▲ ₹13.00 L · 8.9%</span></b></div><div>Sales<b>3,184</b></div></div><div class="trend" role="img" aria-label="Running billings: ₹1.59 crore by 26 December against ₹1.46 crore by 26 November"><div class="ya"><span>₹1.80 Cr</span><span>₹1.20 Cr</span><span>₹60.00 L</span><span>₹0</span></div><div class="plot"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="trendFill" x1="0" y1="0" x2="0" y2="1"><stop class="s1" offset="0" stop-opacity=".22"/><stop class="s1" offset="1" stop-opacity="0"/></linearGradient></defs><line class="gl" x1="0" x2="100" y1="0" y2="0"/><line class="gl" x1="0" x2="100" y1="33.33" y2="33.33"/><line class="gl" x1="0" x2="100" y1="66.67" y2="66.67"/><polygon class="fill" points="0,100 0.00,96.43 4.00,92.56 8.00,87.06 12.00,83.77 16.00,80.05 20.00,79.19 24.00,78.37 28.00,74.26 32.00,70.70 36.00,65.83 40.00,62.56 44.00,60.12 48.00,59.10 52.00,56.70 56.00,53.67 60.00,49.56 64.00,44.15 68.00,38.39 72.00,34.58 76.00,33.64 80.00,30.81 84.00,27.97 88.00,22.05 92.00,17.60 96.00,14.15 100.00,11.67 100,100"/><polyline class="prv" points="0.00,96.97 4.00,92.15 8.00,88.76 12.00,84.76 16.00,81.23 20.00,80.30 24.00,78.81 28.00,76.37 32.00,73.39 36.00,69.94 40.00,65.71 44.00,62.71 48.00,61.93 52.00,60.33 56.00,56.92 60.00,53.35 64.00,48.46 68.00,44.20 72.00,41.66 76.00,40.24 80.00,38.78 84.00,34.33 88.00,29.70 92.00,26.05 96.00,21.11 100.00,18.89"/><polyline class="cur" points="0.00,96.43 4.00,92.56 8.00,87.06 12.00,83.77 16.00,80.05 20.00,79.19 24.00,78.37 28.00,74.26 32.00,70.70 36.00,65.83 40.00,62.56 44.00,60.12 48.00,59.10 52.00,56.70 56.00,53.67 60.00,49.56 64.00,44.15 68.00,38.39 72.00,34.58 76.00,33.64 80.00,30.81 84.00,27.97 88.00,22.05 92.00,17.60 96.00,14.15 100.00,11.67"/></svg><span class="dot pv" style="left:48.0%;top:61.9%"></span><span class="dot" style="left:48.0%;top:59.1%"></span><span class="tip" style="left:48.0%;top:59.1%"><b>13 Dec · ₹73.63 L</b>vs ₹68.53 L on 13 Nov</span><span class="end c" style="top:11.7%">Dec ₹1.59 Cr</span><span class="end p" style="top:22.9%">Nov ₹1.46 Cr</span></div><div class="xa"><span>1 Dec</span><span>6 Dec</span><span>11 Dec</span><span>16 Dec</span><span>21 Dec</span><span>26 Dec</span></div></div></div><div class="card c4"><div class="hd"><div><h2>Family funnel</h2><p>Governed pipeline steps, this window</p></div><a class="lk" href="#">Open funnel</a></div><div class="fn" role="list"><div class="fs"><span class="nm">New</span><span class="ct num">36,900</span><div class="tr"><i style="width:100.0%"></i></div></div><div class="cv"><b>71%</b> moved on · median 1.8 d</div><div class="fs"><span class="nm">Contacted</span><span class="ct num">26,200</span><div class="tr"><i style="width:71.0%"></i></div></div><div class="cv"><b>37%</b> moved on · median 3 d</div><div class="fs"><span class="nm">Interested</span><span class="ct num">9,650</span><div class="tr"><i style="width:26.2%"></i></div></div><div class="cv"><b>33%</b> moved on · median 1 d</div><div class="fs"><span class="nm">Paid</span><span class="ct num">3,184</span><div class="tr"><i style="width:8.6%"></i></div></div></div><div class="fnote">New to paid: <b>8.6%</b>. Steps between (Profiled, Assigned, Need identified, Payment pending) open in the funnel view.</div></div><div class="card c8"><div class="hd"><div><h2>Delivery map</h2><p>One pin per region at its district HQ, under the same window</p></div><a class="lk" href="#">Map | List</a></div><div class="map" role="img" aria-label="Karnataka base map with region pins: Bengaluru Central 112% on track, Mysuru 104% on track, Tumakuru West–North 91% watch, Region 05 68% behind, Region 17 63% behind, Region 28 54% critical"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon class="land" points="16.97,-7.59 23.39,17.72 25.23,29.11 27.98,39.24 29.36,44.94 30.73,51.90 33.94,62.03 36.24,70.25 37.61,76.58 38.53,81.01 40.83,87.34 45.87,96.20 50.92,106.33 103.21,106.33 103.21,-7.59"/><polygon class="state" points="30.73,51.90 33.94,62.03 36.24,70.25 37.61,76.58 39.45,81.65 43.12,84.18 47.25,88.61 51.83,92.41 56.42,91.77 60.55,89.87 64.22,86.08 65.14,80.38 68.81,77.85 71.10,72.78 70.64,67.09 67.43,63.29 62.84,58.86 58.72,55.06 57.80,49.37 60.09,44.94 61.93,37.97 61.47,32.91 62.84,29.75 61.93,23.42 63.76,18.35 62.84,12.03 61.01,6.33 57.80,5.70 56.42,10.76 52.75,16.46 49.54,20.25 44.50,19.62 39.45,24.05 34.40,27.85 32.57,34.18 31.65,40.51 29.36,44.94"/><polyline class="dist" points="35.32,43.04 41.74,39.24 48.17,37.97 53.67,41.77 60.09,44.94"/><polyline class="dist" points="38.99,59.49 46.33,54.43 53.67,56.96 62.84,58.86"/><polyline class="dist" points="38.07,72.15 45.41,70.89 51.83,64.56 59.17,67.09 67.43,63.29"/><polyline class="dist" points="44.50,75.95 50.92,77.85 57.34,79.75 65.14,80.38"/><polyline class="dist" points="40.83,30.38 49.08,32.91 57.34,29.11 61.47,32.91"/><polyline class="dist" points="50.00,37.97 48.17,25.32 49.54,20.25"/><polyline class="dist" points="50.00,77.85 50.92,70.89 51.83,64.56"/><polyline class="rv" points="44.50,81.01 50.00,82.28 55.50,84.81 62.84,87.34"/><polyline class="rv" points="32.57,30.38 40.83,31.65 50.00,32.91 61.01,31.01"/><polyline class="rd-c" points="62.75,75.06 58.26,70.38 51.83,59.11 47.43,56.20 40.09,44.81 34.40,38.61 32.57,32.91"/><polyline class="rd-c" points="62.75,75.06 54.04,83.54 51.83,91.14"/><polyline class="rd-c" points="62.75,75.06 49.08,74.68 37.71,75.82"/><polyline class="rd-c" points="30.73,51.90 33.94,62.03 36.70,70.25 37.71,75.82 38.99,81.01"/><polyline class="rd-c" points="51.83,59.11 56.61,47.59 60.64,34.18"/><polyline class="rd-c" points="40.09,44.81 45.50,26.20 55.78,19.87 62.11,12.53"/><polyline class="rd-c" points="62.75,75.06 67.71,72.91 70.18,74.68"/><polyline class="rd" points="62.75,75.06 58.26,70.38 51.83,59.11 47.43,56.20 40.09,44.81 34.40,38.61 32.57,32.91"/><polyline class="rd" points="62.75,75.06 54.04,83.54 51.83,91.14"/><polyline class="rd" points="62.75,75.06 49.08,74.68 37.71,75.82"/><polyline class="rd" points="30.73,51.90 33.94,62.03 36.70,70.25 37.71,75.82 38.99,81.01"/><polyline class="rd" points="51.83,59.11 56.61,47.59 60.64,34.18"/><polyline class="rd" points="40.09,44.81 45.50,26.20 55.78,19.87 62.11,12.53"/><polyline class="rd" points="62.75,75.06 67.71,72.91 70.18,74.68"/></svg><span class="sea" style="left:5.0%;top:58.2%">Arabian Sea</span><span class="nb" style="left:28.9%;top:6.3%">Maharashtra</span><span class="nb" style="left:78.4%;top:16.5%">Telangana</span><span class="nb" style="left:81.2%;top:54.4%">Andhra Pradesh</span><span class="nb" style="left:93.1%;top:87.3%">Tamil Nadu</span><span class="nb" style="left:48.2%;top:98.1%">Kerala</span><span class="nb" style="left:28.4%;top:46.8%">Goa</span><span class="town" style="left:39.2%;top:78.0%">Mangaluru</span><span class="town" style="left:48.9%;top:58.4%">Davanagere</span><span class="town" style="left:41.6%;top:47.0%">Hubballi</span><span class="town" style="left:47.0%;top:28.4%">Vijayapura</span><span class="town" style="left:32.5%;top:54.0%">Karwar</span><div class="pin rt" style="left:62.8%;top:75.1%"><div class="lbl"><span class="g ok" aria-hidden="true">✓</span><span><b>Bengaluru Central</b><small>112% · On track</small></span></div><span class="stem"></span><span class="foot"></span></div><div class="pin rt" style="left:54.0%;top:83.5%"><div class="lbl"><span class="g ok" aria-hidden="true">✓</span><span><b>Mysuru</b><small>104% · On track</small></span></div><span class="stem"></span><span class="foot"></span></div><div class="pin lf" style="left:58.3%;top:70.4%"><div class="lbl"><span class="g watch" aria-hidden="true">!</span><span><b>Tumakuru W–N</b><small>91% · Watch</small></span></div><span class="stem"></span><span class="foot"></span></div><div class="pin lf" style="left:34.4%;top:38.6%"><div class="lbl"><span class="g behind" aria-hidden="true">▼</span><span><b>Region 05</b><small>68% · Behind</small></span></div><span class="stem"></span><span class="foot"></span></div><div class="pin up" style="left:55.8%;top:19.9%"><div class="lbl"><span class="g behind" aria-hidden="true">▼</span><span><b>Region 17</b><small>63% · Behind</small></span></div><span class="stem"></span><span class="foot"></span></div><div class="pin rt" style="left:60.6%;top:34.2%"><div class="lbl"><span class="g crit" aria-hidden="true">■</span><span><b>Region 28</b><small>54% · Critical</small></span></div><span class="stem"></span><span class="foot"></span></div><div class="mlg"><em>Band key</em><span><span class="g ok">✓</span>On track ≥100%</span><span><span class="g watch">!</span>Watch ≥85%</span><span><span class="g behind">▼</span>Behind ≥60%</span><span><span class="g crit">■</span>Critical &lt;60%</span><span><span class="g none">–</span>No target (listed)</span></div><div class="zoom" aria-hidden="true"><span>+</span><span>−</span></div><span class="osm">© OpenStreetMap contributors</span></div><p class="mrule">Bands are governed (GM proposes, CEO approves). <b>Needs reinforcement</b> only when all three hold: behind or critical · down ≥10% against the equal previous window · at least one open seat. Regions with no geography are listed beside the map: none today.</p></div><div class="card c4"><div class="hd"><div><h2>Regions by pace</h2><p>Sold against plan to date · black tick = 100%</p></div><a class="lk" href="#">All 40</a></div><div class="bl" role="list"><div class="br"><span class="rk">1</span><span class="nm">Bengaluru Central <span>· Anil</span></span><span class="pc num">112% <span class="st ok">On track</span></span><div class="tk"><i class="b-ok" style="width:93.3%"></i></div></div><div class="br"><span class="rk">2</span><span class="nm">Mysuru <span>· Kavitha</span></span><span class="pc num">104% <span class="st ok">On track</span></span><div class="tk"><i class="b-ok" style="width:86.7%"></i></div></div><div class="br"><span class="rk">3</span><span class="nm">Tumakuru W–N <span>· Suresh</span></span><span class="pc num">91% <span class="st watch">Watch</span></span><div class="tk"><i class="b-watch" style="width:75.8%"></i></div></div><div class="gap">34 regions between</div><div class="br"><span class="rk">38</span><span class="nm">Region 05 <span>· Asha</span></span><span class="pc num">68% <span class="st behind">Behind</span></span><div class="tk"><i class="b-behind" style="width:56.7%"></i></div></div><div class="br"><span class="rk">39</span><span class="nm">Region 17 <span>· Mahesh</span></span><span class="pc num">63% <span class="st behind">Behind</span></span><div class="tk"><i class="b-behind" style="width:52.5%"></i></div></div><div class="br"><span class="rk">40</span><span class="nm">Region 28 <span>· Vacant</span></span><span class="pc num">54% <span class="st crit">Critical</span></span><div class="tk"><i class="b-crit" style="width:45.0%"></i></div></div></div></div></section><footer class="foot-note"><span><b>Sources:</b> storyboard lead:3 (LEAD-01 · UC-DASH-04, UC-DASH-09 · R114, R115), lead:1, funnel frame 2 (UC-DASH-08 · R80). One stored row per update; nothing prorated.</span><span><b>Sample figures:</b> changes vs previous period, sparklines, the day-by-day line, funnel counts, channel split, state hot total, Mysuru and Regions 05 / 17 pace, rank positions.</span></footer></main></div></body></html>
