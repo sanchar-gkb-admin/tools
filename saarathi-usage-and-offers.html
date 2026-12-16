@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Usage and offers · storyboard (Saarathi owner app)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--page:#f6f5f2;--ink:#111;--mute:#6b6b68;--line:#e2e0db;--soft:#efeee9;--ok:#1f4d3a;--warn:#8a5a12;--bad:#8a2b12;
+  --w-brand:#1f4d3a;--w-brand-ink:#fff;--w-soft:#f3f2ee;--w-line:#e4e2dc;--serif:'Newsreader',Georgia,serif;--sans:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 var(--sans)}
+header{padding:56px 48px 24px;max-width:1280px;margin:auto}
+h1{font:400 48px/1.08 var(--serif);margin:0 0 12px;letter-spacing:-.01em}
+.lede{color:var(--mute);max-width:760px;margin:0}
+.label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 8px}
+.flow{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 0}.flow a{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:0 12px;min-height:44px;display:inline-flex;align-items:center;background:#fff;color:var(--ink);text-decoration:none}
+section{max-width:1280px;margin:auto;padding:28px 48px;border-top:1px solid var(--line)}
+h2{font:400 28px/1.2 var(--serif);margin:0 0 4px}.cap{color:var(--mute);margin:0 0 18px;max-width:760px}
+.row{display:flex;gap:40px;align-items:flex-start;flex-wrap:wrap}
+.note{font-size:13px;color:var(--mute);max-width:260px;border-left:2px solid var(--ink);padding-left:12px}.note b{color:var(--ink)}
+.phone{width:min(360px,100%);min-height:660px;border-radius:40px;background:#111;padding:10px;position:relative;flex:none}
+.phone:before{content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%);width:110px;height:24px;background:#111;border-radius:0 0 14px 14px;z-index:5}
+.pv{width:100%;min-height:640px;border-radius:31px;overflow:hidden;background:#fbfaf7;container-type:inline-size;padding-top:34px;display:flex;flex-direction:column}
+.browser{width:min(760px,100%);border-radius:12px;background:#fbfaf7;box-shadow:0 1px 0 var(--line),0 20px 50px rgba(0,0,0,.08);overflow:hidden;flex:none;border:1px solid var(--line)}
+.bar{height:36px;background:#efeee9;display:flex;align-items:center;gap:6px;padding:0 12px}.bar i{width:10px;height:10px;border-radius:50%;background:#cfcdc6;display:block;flex:none}
+.url{margin-left:14px;background:#fff;border-radius:6px;font-size:11px;color:#55554f;padding:3px 12px;max-width:320px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bv{min-height:520px;container-type:inline-size;display:flex;flex-direction:column}
+/* app atoms (reused from owner-journey storyboard) */
+.app{padding:14px 16px;font-size:13px;flex:1;display:flex;flex-direction:column;gap:10px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.brand{font:500 18px var(--serif)}.top small{color:var(--mute);font-size:11px}
+.h{font:400 22px/1.15 var(--serif);margin:2px 0 0}.sub{color:var(--mute);font-size:12px;margin:0}
+.f{min-height:44px;border:1px solid var(--line);border-radius:8px;padding:0 12px;display:flex;align-items:center;background:#fff;color:var(--mute)}.f.x{color:var(--ink)}
+.btn{min-height:44px;border-radius:6px;background:var(--ink);color:#fff;display:inline-grid;place-items:center;padding:0 18px;font:500 13px var(--sans);border:0;text-align:center;text-decoration:none}
+.btn.o{background:#fff;color:var(--ink);border:1px solid var(--ink)}
+.btn[disabled]{background:#e2e0db;color:#55554f;border:1px solid #cfcdc6}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.card h3{margin:0;font:500 15px var(--serif)}.card p{margin:0;font-size:12px;color:var(--mute)}
+.tick{display:flex;gap:8px;align-items:center;font-size:12px;min-height:44px}.tick i{width:20px;height:20px;border:1.5px solid var(--ink);border-radius:4px;display:grid;place-items:center;font-style:normal;font-size:12px}
+.prog{height:6px;background:var(--line);border-radius:9px;overflow:hidden}.prog i{display:block;height:100%;background:var(--ink)}
+.grid{display:grid;grid-template-columns:1fr;gap:10px}
+@container (min-width:600px){.grid{grid-template-columns:1fr 1fr}.grid.c3{grid-template-columns:1fr 1fr 1fr}.app{padding:18px 26px}.h{font-size:28px}}
+.pill{font-size:11px;border:1px solid var(--line);border-radius:99px;padding:2px 9px;background:#fff;align-self:flex-start;white-space:nowrap}
+.pill.ok{border-color:var(--ok);color:var(--ok)}.pill.warn{border-color:var(--warn);color:var(--warn)}.pill.bad{border-color:var(--bad);color:var(--bad)}
+.kv{display:flex;justify-content:space-between;gap:8px;font-size:12px;border-bottom:1px solid var(--line);padding:6px 0}.kv:last-child{border:0}.kv span{color:var(--mute)}
+.mono{font:12px/1.4 ui-monospace,Menlo,monospace;background:#111;color:#eee;border-radius:8px;padding:10px;word-break:break-all}
+.stat{font:400 30px/1 var(--serif)}
+.withside{display:flex;flex-direction:column;flex:1}.side{display:none}
+@container (min-width:600px){.withside{display:grid;grid-template-columns:150px 1fr;flex:1}.side{display:flex;flex-direction:column;gap:4px;background:#111;color:#ddd;padding:16px 12px;font-size:12px}.side .brand{color:#fff;margin-bottom:10px}.side span{padding:6px 8px;border-radius:6px}.side span.on{background:#2a2a2a;color:#fff}}
+.row2{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.mail{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:12px;display:flex;flex-direction:column;gap:6px}.mail .from{color:var(--mute);font-size:11px}
+/* new atoms for usage + offers */
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line)}
+.tab{min-height:44px;padding:0 14px;display:inline-flex;align-items:center;font-size:13px;color:var(--mute);border-bottom:2px solid transparent;text-decoration:none}
+.tab.on{color:var(--ink);border-color:var(--ink);font-weight:600}
+.big{font:400 44px/1 var(--serif)}
+.chart{display:flex;align-items:flex-end;gap:3px;height:96px;border-bottom:1px solid var(--line)}.chart i{flex:1;background:var(--ink);border-radius:2px 2px 0 0;display:block;min-width:2px}.chart i.t{background:#9a988f}
+.axis{display:flex;justify-content:space-between;font-size:10.5px;color:var(--mute);margin-top:4px}
+.led{display:grid;grid-template-columns:50px 1fr 58px 62px;gap:6px;font-size:12px;padding:8px 0;border-bottom:1px solid var(--line);align-items:start}
+.led.hd{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);padding-top:0}
+.led b{font-weight:600}.led .n{text-align:right}.led .p{color:var(--ok);text-align:right}.led .m{color:var(--bad);text-align:right}
+.led.gap{display:block;text-align:center;color:var(--mute);font-size:11px}
+@container (min-width:600px){.led{grid-template-columns:90px 1fr 90px 90px;font-size:13px}}
+.inv{min-height:44px;display:inline-flex;align-items:center;color:var(--ink);font-size:12px;text-decoration:underline}
+.pk{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;gap:10px;align-items:center;background:#fff;min-height:56px}
+.pk.sel{border:2px solid var(--ink)}.pk .rd{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--ink);flex:none;display:grid;place-items:center}.pk.sel .rd:after{content:"";width:10px;height:10px;border-radius:50%;background:var(--ink)}
+.pk .t{flex:1;font-size:13px}.pk .t small{display:block;color:var(--mute);font-size:11px}.pk .pr{text-align:right;font-size:13px;font-weight:600}.pk .pr small{display:block;color:var(--mute);font-weight:400;font-size:11px}
+.packs{display:grid;gap:8px;grid-template-columns:1fr}
+@container (min-width:600px){.packs{grid-template-columns:1fr 1fr 1fr}.pk{flex-direction:column;align-items:flex-start}.pk .pr{text-align:left}}
+.banner{border:1px solid var(--warn);background:#fff;border-radius:10px;padding:10px 12px;font-size:13px;display:flex;gap:8px;align-items:center}.banner.bad{border-color:var(--bad)}.banner.dark{border-color:var(--ink)}
+.offer{background:#fff;border:1px solid var(--ink);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.pv .offer{margin-top:auto;box-shadow:0 -6px 24px rgba(0,0,0,.12)}
+.later{align-self:flex-start;font-size:11px;font-weight:600;border:1.5px dashed var(--warn);color:var(--warn);border-radius:6px;padding:3px 8px;background:#fff}
+.err{border:1px solid var(--bad);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--bad);background:#fff}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;font-size:11px;text-align:center}.cal span{padding:4px 0;color:var(--mute)}.cal span.o{background:var(--ink);color:#fff;border-radius:4px}
+.cal span.b{background:var(--soft);color:var(--ink);border-radius:4px}
+@media(max-width:700px){header,section{padding:20px 12px}h1{font-size:34px}.row{gap:24px}}
+.pk .t{min-width:0}.pk .pr{white-space:nowrap}
+.tog{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px}.tog i{width:44px;height:26px;border-radius:99px;background:#fff;border:1.5px solid var(--ink);position:relative;flex:none}.tog i:after{content:'';position:absolute;left:3px;top:3px;width:17px;height:17px;border-radius:50%;background:var(--ink)}
+.lad{max-width:1280px;margin:auto;padding:28px 48px 0;border-top:1px solid var(--line)}@media(max-width:700px){.lad{padding:20px 12px 0}}
+</style>
+
+<header>
+  <p class="label">Saarathi managed · usage and offers · design for approval · 16 Dec 2026</p>
+  <h1>Usage, purchases and upgrade pop-ups</h1>
+  <p class="lede">One Usage page, then pop-ups that appear after an action and never block. Meera and "Indigo &amp; Oak" are made-up samples. All numbers are synthetic.</p>
+  <nav class="flow" id="flow" aria-label="Screens"></nav>
+</header>
+<main id="main"></main>
+
+<script>
+const B=[3,5,4,6,8,7,5,2,4,9,11,10,8,12,6,5,9,7,10,13,11,6,4,8,9,12,10,7];
+const bars=B.map(v=>`<i style="height:${v*7}%"></i>`).join('');
+const chart=`<div class="chart" role="img" aria-label="Bar chart: chats used each day in January 2027, between 2 and 13 a day">${bars}</div><div class="axis"><span>1 Jan</span><span>8</span><span>15</span><span>22</span><span>28</span></div>`;
+const tabs=(on)=>`<div class="tabs" role="tablist">${['Overview','Usage','Purchases'].map(t=>`<a class="tab${t===on?' on':''}" href="#" role="tab" aria-selected="${t===on}">${t}</a>`).join('')}</div>`;
+const side=(on)=>`<div class="side"><span class="brand">Saarathi</span>${['Overview','Chats','Leads','Answers','Fixes','Usage','Billing'].map(x=>`<span class="${x===on?'on':''}">${x}</span>`).join('')}</div>`;
+const wrap=(on,inner)=>`<div class="withside">${side(on)}<div class="app">${inner}</div></div>`;
+const packs=(dis)=>`<div class="packs">
+ <div class="pk"><div class="t">500 chats</div><div class="pr">₹1,299<small>+ GST = ₹1,532.82</small></div></div>
+ <div class="pk"><div class="t">2,000 chats</div><div class="pr">₹4,999<small>+ GST = ₹5,898.82</small></div></div>
+ <div class="pk"><div class="t">5,000 chats</div><div class="pr">₹11,999<small>+ GST = ₹14,158.82</small></div></div></div>`;
+const live=(on,dis)=>`<div class="packs">${[['500 chats','₹1,299','₹1,532.82',0,''],['2,000 chats','₹4,999','₹5,898.82',1,'suits your pace'],['5,000 chats','₹11,999','₹14,158.82',0,'']].map(p=>`<div class="pk${p[3]?' sel':''}"><span class="rd"></span><div class="t">${p[0]}<small>${p[4]||'&nbsp;'}</small></div><div class="pr">${p[1]}<small>+ GST = ${p[2]}</small></div></div>`).join('')}</div>`;
+const topbar=(r)=>`<div class="top"><span class="brand" style="font-size:16px">Indigo &amp; Oak</span>${r}</div>`;
+
+const T={
+A1:wrap('Usage',`${topbar('<span class="pill">Jan 2027 ▾</span>')}
+ ${tabs('Overview')}
+ <div class="card"><p>Chats left</p><span class="big">1,728</span>
+  <div class="kv"><span>Plan chats left this month</span><b>388</b></div><div class="kv"><span>Pack chats left</span><b>1,340</b></div></div>
+ <div class="card"><h3>Active pack</h3><p>2,000 chats · valid till 14 Jan 2028</p><div class="prog"><i style="width:67%"></i></div></div>
+ <div class="card"><h3>Chats used each day</h3>${chart}</div>
+ <div class="row2"><span class="btn">Download statement</span><span class="btn o">January 2027 ▾</span></div>`),
+A2:wrap('Usage',`${topbar('<span class="pill">Jan 2027 ▾</span>')}
+ ${tabs('Usage')}
+ <div class="card" style="padding:8px 12px"><div class="led hd"><span>Date</span><span>What happened</span><span class="n">Chats</span><span class="n">Balance</span></div>
+  <div class="led"><span>1 Jan</span><b>Plan chats for January</b><span class="p">+1,500</span><span class="n">1,500</span></div>
+  <div class="led"><span>1–13 Jan</span><b>Chats used</b><span class="m">−1,061</span><span class="n">439</span></div>
+  <div class="led"><span>14 Jan</span><b>Bought 2,000-chat pack</b><span class="p">+2,000</span><span class="n">2,439</span></div>
+  <div class="led"><span>15 Jan</span><b>Chats used today</b><span class="m">−37</span><span class="n">2,402</span></div>
+  <div class="led"><span>1 Feb</span><b>Unused January plan chats ended</b><span class="m">−112</span><span class="n">2,290</span></div>
+</div>
+ <div class="card" style="padding:8px 12px"><h3>January 2028 view</h3><div class="led hd"><span>Date</span><span>What happened</span><span class="n">Chats</span><span class="n">Balance</span></div><div class="led"><span>1 Jan</span><b>Balance brought forward</b><span class="n"></span><span class="n">652</span></div><div class="led"><span>14 Jan</span><b>Pack expired</b><span class="m">−40</span><span class="n">612</span></div></div>
+ <span class="btn o" style="align-self:flex-start">Download statement</span>`),
+A3:wrap('Usage',`${topbar('<span class="pill">Jan 2027 ▾</span>')}
+ ${tabs('Purchases')}
+ <div class="card"><div class="kv"><b>Monthly plan · 1 Jan 2027</b><span class="pill ok">Paid</span></div><p>₹12,699 + GST = ₹14,984.82 · UPI ••@okhdfc</p><a class="inv" href="#">Invoice PDF · INV-2027-0012</a></div>
+<div class="card"><div class="kv"><b>2,000-chat pack · 13 Jan 2027</b><span class="pill bad">Failed</span></div><p>₹4,999 + GST = ₹5,898.82 · UPI declined by the bank for this amount, nothing charged</p></div>
+<div class="card"><div class="kv"><b>2,000-chat pack · 14 Jan 2027</b><span class="pill ok">Paid</span></div><p>₹4,999 + GST = ₹5,898.82 · card ••4242</p><a class="inv" href="#">Invoice PDF · INV-2027-0013</a></div>
+<div class="card"><div class="kv"><b>Refund · 14 Jan 2027</b><span class="pill">Refunded</span></div><p>2,000-chat pack paid twice (two open links). Only one pack can be active, so the second payment was refunded: ₹5,898.82 to card ••4242.</p><a class="inv" href="#">Credit note CN-2027-0003</a></div>`),
+A4:wrap('Usage',`${topbar('<span class="pill ok">Pack active</span>')}
+ ${tabs('Overview')}
+ <div class="card"><p>Chats left</p><span class="big">1,728</span><div class="kv"><span>Plan chats left this month</span><b>388</b></div><div class="kv"><span>Pack chats left</span><b>1,340</b></div></div>
+ <div class="card"><h3>Add chats</h3>${packs()}
+  <div class="row2"><button class="btn" disabled>Buy 500</button><button class="btn" disabled>Buy 2,000</button><button class="btn" disabled>Buy 5,000</button></div>
+  <p>You have 1,340 pack chats left, valid till 14 Jan 2028. You can buy the next pack when these run out.</p></div>`),
+B1:wrap('Overview',`${topbar('<span class="pill warn">Running out</span>')}
+ <div class="banner"><span>At this pace your chats run out between <b>22 and 27 Jan</b>.</span></div>
+ <div class="grid"><div class="card"><p>Chats left</p><span class="stat">212</span><div class="prog"><i style="width:86%"></i></div></div><div class="card"><p>Callback requests</p><span class="stat">38</span></div></div>
+ <div class="offer"><h3 style="margin:0;font:500 15px var(--serif)">Add chats, paid once</h3>${live()}
+  <span class="btn">Pay ₹5,898.82</span><a class="inv" href="#" style="justify-content:center">Not now</a></div>`),
+B2:wrap('Overview',`${topbar('<span class="pill bad">Used up</span>')}
+ <div class="banner bad"><span>Your chats are used up. <b>6 visitors left their number</b> instead of chatting today.</span></div>
+ <div class="mail"><span class="from">Email · Saarathi · 10:42</span><b>Your chats are used up</b><p class="sub">6 visitors left their number instead of chatting today. Add chats to answer them live.</p></div>
+ <div class="offer"><div class="kv"><b>2,000 chats · suits your pace</b><b>₹5,898.82</b></div><p class="sub">₹4,999 + GST. Paid once, never on your plan.</p>
+  <span class="btn">Pay ₹5,898.82</span><a class="inv" href="#" style="justify-content:center">Not now</a></div>`),
+B3:wrap('Billing',`${topbar('<span class="pill bad">Payment failed</span>')}
+ <div class="banner bad"><span><b>Fix your payment first.</b> Your monthly payment of ₹14,984.82 did not go through.</span></div>
+ <div class="card"><p>Razorpay will try again over the next 3 days. Meera answers as usual meanwhile.</p><div class="kv"><span>Chat packs</span>Not offered until this is fixed</div></div>
+ <div class="offer"><span class="btn">Update card or UPI</span><a class="inv" href="#" style="justify-content:center">Not now</a></div>`),
+B4:wrap('Leads',`${topbar('<span class="pill">Leads</span>')}
+ <div class="card"><div class="kv"><b>Ravi · bulk order</b><span class="pill">Downloaded</span></div><div class="kv"><b>Anita · return</b><span class="pill">Downloaded</span></div><div class="kv"><b>Imran · custom size</b><span class="pill">Downloaded</span></div><div class="kv"><b>Latha · bulk order</b><span class="pill ok">Downloaded · 4th</span></div></div>
+ <div class="offer"><span class="later">LATER — not priced yet, off at launch</span><b style="font-size:14px">These 4 downloads would have gone to your Google Sheet automatically.</b><a class="inv" href="#" style="justify-content:center">Not now</a></div>`),
+B5:wrap('Leads',`${topbar('<span class="pill">Appointment request</span>')}
+ <div class="card"><h3>Ravi · bulk order</h3><div class="kv"><span>Asked for</span>Sat 24 Jan, 11:00</div><span class="btn" style="align-self:flex-start">Confirm</span></div>
+ <div class="offer" style="margin-top:0;box-shadow:none"><span class="later">LATER — not priced yet, off at launch</span><b style="font-size:14px">Confirm from a live calendar, so you never double-book.</b>
+  <div class="cal" aria-label="Sample calendar week"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span class="o">Sat</span><span>Sun</span><span class="b">19</span><span>20</span><span class="b">21</span><span>22</span><span>23</span><span class="o">24</span><span>25</span></div>
+  <a class="inv" href="#" style="justify-content:center">Not now</a></div>`),
+B6:wrap('Usage',`${topbar('<span class="pill">Payment</span>')}
+ <div class="card"><h3>2,000 chats</h3><div class="kv"><span>₹4,999 + GST</span><b>₹5,898.82</b></div></div>
+ <div class="err" role="alert">Your bank declined UPI for this amount; card or netbanking works.</div>
+ <div class="offer"><span class="btn">Pay ₹5,898.82 by card</span><span class="btn o">Pay by netbanking</span><a class="inv" href="#" style="justify-content:center">Not now</a></div>`)
+};
+
+const mail=(subj,b)=>`<div class="mail"><span class="from">Email · Saarathi · 8:00</span><b>${subj}</b><p class="sub">${b}</p></div>`;
+const notnow='<a class="inv" href="#" style="justify-content:center">Not now</a>';
+T.C1=wrap('Overview',`${topbar('<span class="pill warn">80% used</span>')}
+ <div class="banner"><span>You've used <b>80% of this month's chats</b>; at this pace they last till about 22 Jan.</span></div>
+ <div class="card"><p>Plan chats left</p><span class="stat">300</span><div class="prog"><i style="width:80%"></i></div></div>
+ ${mail("You've used 80% of this month's chats","At this pace they last till about 22 Jan. Nothing to do yet. We will tell you again if it gets close.")}
+ <div style="text-align:center">${notnow}</div>`);
+T.C2=wrap('Overview',`${topbar('<span class="pill bad">About 3 days left</span>')}
+ <div class="banner bad"><span><b>About 3 days of chats left.</b></span></div>
+ ${mail('About 3 days of chats left','At this pace your chats run out in about 3 days. After that visitors leave their number instead of chatting. Add chats below, paid once.')}
+ <div class="offer"><h3 style="margin:0;font:500 15px var(--serif)">Add chats, paid once</h3>${live()}<span class="btn">Pay ₹5,898.82</span>${notnow}</div>`);
+T.C3=wrap('Overview',`${topbar('<span class="pill warn">Pack running low</span>')}
+ <div class="banner"><span>Your pack has <b>about 180 chats left</b> (about 3 days).</span></div>
+ ${mail('Your pack has about 180 chats left','About 3 days at this pace. A new pack can be bought when this one runs out. You can switch on auto top-up below.')}
+ <div class="card"><div class="tog"><span>Auto top-up: switch on</span><i role="img" aria-label="Off"></i></div><p>Buys the next 2,000-chat pack (₹5,898.82, card ••4242) the moment this one runs out. Off until you switch it on.</p></div>
+ <div style="text-align:center">${notnow}</div>`);
+T.C4=wrap('Usage',`${topbar('<span class="pill warn">Pack expiring</span>')}
+ <div class="banner"><span><b>340 pack chats expire on 14 Jan.</b> Plan chats are used first, then these.</span></div>
+ <div class="card"><div class="kv"><span>Pack chats left</span><b>340</b></div><div class="kv"><span>Valid till</span><b>14 Jan</b></div></div>
+ ${mail('340 pack chats expire on 14 Jan','340 chats in your pack expire on 14 Jan. They are used after your plan chats. Sent at 30 days and again at 7 days.')}
+ <div style="text-align:center">${notnow}</div>`);
+T.C5=T.B2;
+const S=[
+["A1","Usage: chats left","Plan 388 plus pack 1,340 makes 1,728. Daily chart, month filter, statement.","app.saarathi.io/usage"],
+["A2","Usage tab: passbook","Every change in chats with a running balance.","app.saarathi.io/usage?tab=usage"],
+["A3","Purchases tab","Plan, packs, a failed payment and a refund, each with its document.","app.saarathi.io/usage?tab=purchases"],
+["A4","Pack active: buying paused","Buy buttons are off while a pack has chats left.","app.saarathi.io/usage"],
+["B1","Running out","Banner with the pace; 2,000 preselected; shown after the dashboard loads.","app.saarathi.io"],
+["B2","Used up: callback form takes over","Same fact in the banner and in an email; one pay button.","app.saarathi.io"],
+["B3","Plan payment failed","No pack offer. Only the fix.","app.saarathi.io/billing"],
+["B4","After the 4th lead download","Appears after the download, not before. Later feature.","app.saarathi.io/leads"],
+["B5","Confirming an appointment by hand","Inline under Confirm. Later feature.","app.saarathi.io/leads/ravi"],
+["B6","UPI declined for the amount","The reason and two ways forward.","app.saarathi.io"],
+["C1","R1 · 80% of the plan used","Banner and email. No buy button yet.","app.saarathi.io"],
+["C2","R2 · About 3 days left (or 95%)","Banner, email and the 3-pack offer; 2,000 preselected.","app.saarathi.io"],
+["C3","R3 · Active pack nearly used","No buy button. Auto top-up toggle only.","app.saarathi.io"],
+["C4","R4 · Pack expiring, chats left","Sent at 30 days and 7 days before expiry.","app.saarathi.io/usage"],
+["C5","R5 · Used up","Same banner and email as B2.","app.saarathi.io"]];
+const main=document.getElementById('main'),flow=document.getElementById('flow');
+S.forEach(([n,t,c,u],i)=>{
+  if(n==='C1')main.insertAdjacentHTML('beforeend',`<div class="lad" id="oC"><h2>C · Reminders before chats run out</h2><p class="cap">At most one reminder a day per assistant. None while the plan payment has failed.</p></div>`);
+  flow.insertAdjacentHTML('beforeend',`<a href="#o${n}">${n} ${t.split(':')[0]}</a>`);
+  main.insertAdjacentHTML('beforeend',`<section id="o${n}"><h2>${String(i+1).padStart(2,'0')} · ${n} · ${t}</h2><p class="cap">${c}</p><div class="row">
+   <div class="phone"><div class="pv">${T[n]}</div></div>
+   <div class="browser"><div class="bar"><i></i><i></i><i></i><span class="url">${u}</span></div><div class="bv">${T[n]}</div></div></div></section>`);
+});
+</script>
+</html>
