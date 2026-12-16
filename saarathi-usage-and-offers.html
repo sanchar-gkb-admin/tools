@@ -69,7 +69,9 @@ h2{font:400 28px/1.2 var(--serif);margin:0 0 4px}.cap{color:var(--mute);margin:0
 @container (min-width:600px){.packs{grid-template-columns:1fr 1fr 1fr}.pk{flex-direction:column;align-items:flex-start}.pk .pr{text-align:left}}
 .banner{border:1px solid var(--warn);background:#fff;border-radius:10px;padding:10px 12px;font-size:13px;display:flex;gap:8px;align-items:center}.banner.bad{border-color:var(--bad)}.banner.dark{border-color:var(--ink)}
 .offer{background:#fff;border:1px solid var(--ink);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px}
-.pv .offer{margin-top:auto;box-shadow:0 -6px 24px rgba(0,0,0,.12)}
+.pv .offer{margin-top:0}
+.packs.off .pk{opacity:.5;background:var(--soft,#f1efe9)}
+.step{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 .later{align-self:flex-start;font-size:11px;font-weight:600;border:1.5px dashed var(--warn);color:var(--warn);border-radius:6px;padding:3px 8px;background:#fff}
 .err{border:1px solid var(--bad);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--bad);background:#fff}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;font-size:11px;text-align:center}.cal span{padding:4px 0;color:var(--mute)}.cal span.o{background:var(--ink);color:#fff;border-radius:4px}
@@ -130,19 +132,18 @@ A3:wrap('Usage',`${topbar('<span class="pill">Jan 2027 ▾</span>')}
 A4:wrap('Usage',`${topbar('<span class="pill ok">Pack active</span>')}
  ${tabs('Overview')}
  <div class="card"><p>Chats left</p><span class="big">1,728</span><div class="kv"><span>Plan chats left this month</span><b>388</b></div><div class="kv"><span>Pack chats left</span><b>1,340</b></div></div>
- <div class="card"><h3>Add chats</h3>${packs()}
-  <div class="row2"><button class="btn" disabled>Buy 500</button><button class="btn" disabled>Buy 2,000</button><button class="btn" disabled>Buy 5,000</button></div>
-  <p>You have 1,340 pack chats left, valid till 14 Jan 2028. You can buy the next pack when these run out.</p></div>`),
+ <div class="card"><h3>Add chats</h3><p>You have 1,340 pack chats left, valid till 14 Jan 2028. You can pick the next pack when these run out.</p>${packs().replace('class="packs"','class="packs off" aria-disabled="true"')}
+  <div class="tog"><span>Auto top-up: switch on</span><i role="img" aria-label="Off"></i></div></div>`),
 B1:wrap('Overview',`${topbar('<span class="pill warn">Running out</span>')}
  <div class="banner"><span>At this pace your chats run out between <b>22 and 27 Jan</b>.</span></div>
  <div class="grid"><div class="card"><p>Chats left</p><span class="stat">212</span><div class="prog"><i style="width:86%"></i></div></div><div class="card"><p>Callback requests</p><span class="stat">38</span></div></div>
- <div class="offer"><h3 style="margin:0;font:500 15px var(--serif)">Add chats, paid once</h3>${live()}
-  <span class="btn">Pay ₹5,898.82</span><a class="inv" href="#" style="justify-content:center">Not now</a></div>`),
+ <div class="offer"><h3 style="margin:0;font:500 15px var(--serif)">Add chats, paid once</h3><span class="step">1 · Pick a pack</span>${live()}<span class="step">2 · Buy</span>
+  <span class="btn">Buy 2,000 chats · ₹5,898.82</span><a class="inv" href="#" style="justify-content:center">Not now</a></div>`),
 B2:wrap('Overview',`${topbar('<span class="pill bad">Used up</span>')}
  <div class="banner bad"><span>Your chats are used up. <b>6 visitors left their number</b> instead of chatting today.</span></div>
  <div class="mail"><span class="from">Email · Saarathi · 10:42</span><b>Your chats are used up</b><p class="sub">6 visitors left their number instead of chatting today. Add chats to answer them live.</p></div>
- <div class="offer"><div class="kv"><b>2,000 chats · suits your pace</b><b>₹5,898.82</b></div><p class="sub">₹4,999 + GST. Paid once, never on your plan.</p>
-  <span class="btn">Pay ₹5,898.82</span><a class="inv" href="#" style="justify-content:center">Not now</a></div>`),
+ <div class="offer"><h3 style="margin:0;font:500 15px var(--serif)">Add chats, paid once</h3><span class="step">1 · Pick a pack</span>${live()}<span class="step">2 · Buy</span>
+  <span class="btn">Buy 2,000 chats · ₹5,898.82</span><a class="inv" href="#" style="justify-content:center">Not now</a></div>`),
 B3:wrap('Billing',`${topbar('<span class="pill bad">Payment failed</span>')}
  <div class="banner bad"><span><b>Fix your payment first.</b> Your monthly payment of ₹14,984.82 did not go through.</span></div>
  <div class="card"><p>Razorpay will try again over the next 3 days. Meera answers as usual meanwhile.</p><div class="kv"><span>Chat packs</span>Not offered until this is fixed</div></div>
@@ -158,7 +159,7 @@ B5:wrap('Leads',`${topbar('<span class="pill">Appointment request</span>')}
 B6:wrap('Usage',`${topbar('<span class="pill">Payment</span>')}
  <div class="card"><h3>2,000 chats</h3><div class="kv"><span>₹4,999 + GST</span><b>₹5,898.82</b></div></div>
  <div class="err" role="alert">Your bank declined UPI for this amount; card or netbanking works.</div>
- <div class="offer"><span class="btn">Pay ₹5,898.82 by card</span><span class="btn o">Pay by netbanking</span><a class="inv" href="#" style="justify-content:center">Not now</a></div>`)
+ <div class="offer"><span class="step">Pay with</span><div class="packs"><div class="pk sel"><span class="rd"></span><div class="t">Card</div></div><div class="pk"><span class="rd"></span><div class="t">Netbanking</div></div></div><span class="btn">Pay ₹5,898.82</span><a class="inv" href="#" style="justify-content:center">Not now</a></div>`)
 };
 
 const mail=(subj,b)=>`<div class="mail"><span class="from">Email · Saarathi · 8:00</span><b>${subj}</b><p class="sub">${b}</p></div>`;
@@ -171,7 +172,7 @@ T.C1=wrap('Overview',`${topbar('<span class="pill warn">80% used</span>')}
 T.C2=wrap('Overview',`${topbar('<span class="pill bad">About 3 days left</span>')}
  <div class="banner bad"><span><b>About 3 days of chats left.</b></span></div>
  ${mail('About 3 days of chats left','At this pace your chats run out in about 3 days. After that visitors leave their number instead of chatting. Add chats below, paid once.')}
- <div class="offer"><h3 style="margin:0;font:500 15px var(--serif)">Add chats, paid once</h3>${live()}<span class="btn">Pay ₹5,898.82</span>${notnow}</div>`);
+ <div class="offer"><h3 style="margin:0;font:500 15px var(--serif)">Add chats, paid once</h3><span class="step">1 · Pick a pack</span>${live()}<span class="step">2 · Buy</span><span class="btn">Buy 2,000 chats · ₹5,898.82</span>${notnow}</div>`);
 T.C3=wrap('Overview',`${topbar('<span class="pill warn">Pack running low</span>')}
  <div class="banner"><span>Your pack has <b>about 180 chats left</b> (about 3 days).</span></div>
  ${mail('Your pack has about 180 chats left','About 3 days at this pace. A new pack can be bought when this one runs out. You can switch on auto top-up below.')}
@@ -187,13 +188,13 @@ const S=[
 ["A1","Usage: chats left","Plan 388 plus pack 1,340 makes 1,728. Daily chart, month filter, statement.","app.saarathi.io/usage"],
 ["A2","Usage tab: passbook","Every change in chats with a running balance.","app.saarathi.io/usage?tab=usage"],
 ["A3","Purchases tab","Plan, packs, a failed payment and a refund, each with its document.","app.saarathi.io/usage?tab=purchases"],
-["A4","Pack active: buying paused","Buy buttons are off while a pack has chats left.","app.saarathi.io/usage"],
+["A4","Pack active: buying paused","No buy button while a pack has chats left; packs greyed, auto top-up offered.","app.saarathi.io/usage"],
 ["B1","Running out","Banner with the pace; 2,000 preselected; shown after the dashboard loads.","app.saarathi.io"],
-["B2","Used up: callback form takes over","Same fact in the banner and in an email; one pay button.","app.saarathi.io"],
+["B2","Used up: callback form takes over","Same fact in banner and email; pick a pack, one buy button.","app.saarathi.io"],
 ["B3","Plan payment failed","No pack offer. Only the fix.","app.saarathi.io/billing"],
 ["B4","After the 4th lead download","Appears after the download, not before. Later feature.","app.saarathi.io/leads"],
 ["B5","Confirming an appointment by hand","Inline under Confirm. Later feature.","app.saarathi.io/leads/ravi"],
-["B6","UPI declined for the amount","The reason and two ways forward.","app.saarathi.io"],
+["B6","UPI declined for the amount","The reason; pick card or netbanking, one pay button.","app.saarathi.io"],
 ["C1","R1 · 80% of the plan used","Banner and email. No buy button yet.","app.saarathi.io"],
 ["C2","R2 · About 3 days left (or 95%)","Banner, email and the 3-pack offer; 2,000 preselected.","app.saarathi.io"],
 ["C3","R3 · Active pack nearly used","No buy button. Auto top-up toggle only.","app.saarathi.io"],
