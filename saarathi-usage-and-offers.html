@@ -149,8 +149,8 @@ B3:wrap('Billing',`${topbar('<span class="pill bad">Payment failed</span>')}
  <div class="card"><p>Razorpay will try again over the next 3 days. Meera answers as usual meanwhile.</p><div class="kv"><span>Chat packs</span>Not offered until this is fixed</div></div>
  <div class="offer"><span class="btn">Update card or UPI</span><a class="inv" href="#" style="justify-content:center">Not now</a></div>`),
 B4:wrap('Leads',`${topbar('<span class="pill">Leads</span>')}
- <div class="card"><div class="kv"><b>Ravi · bulk order</b><span class="pill">Downloaded</span></div><div class="kv"><b>Anita · return</b><span class="pill">Downloaded</span></div><div class="kv"><b>Imran · custom size</b><span class="pill">Downloaded</span></div><div class="kv"><b>Latha · bulk order</b><span class="pill ok">Downloaded · 4th</span></div></div>
- <div class="offer"><span class="later">LATER — not priced yet, off at launch</span><b style="font-size:14px">These 4 downloads would have gone to your Google Sheet automatically.</b><a class="inv" href="#" style="justify-content:center">Not now</a></div>`),
+ <div class="card"><div class="kv"><b>Ravi · bulk order</b><span class="pill">Downloaded 3 Jan</span></div><div class="kv"><b>Anita · return</b><span class="pill">Downloaded 5 Jan</span></div><div class="kv"><b>Imran · custom size</b><span class="pill">Downloaded 8 Jan</span></div><div class="kv"><b>Latha · bulk order</b><span class="pill ok">Downloaded today</span></div></div>
+ <div class="offer"><span class="later">LATER — not priced yet, off at launch</span><b style="font-size:14px">You exported new leads on 4 days this period. Google Sheets can receive them automatically.</b><a class="inv" href="#" style="justify-content:center">Not now</a></div>`),
 B5:wrap('Leads',`${topbar('<span class="pill">Appointment request</span>')}
  <div class="card"><h3>Ravi · bulk order</h3><div class="kv"><span>Asked for</span>Sat 24 Jan, 11:00</div><span class="btn" style="align-self:flex-start">Confirm</span></div>
  <div class="offer" style="margin-top:0;box-shadow:none"><span class="later">LATER — not priced yet, off at launch</span><b style="font-size:14px">Confirm from a live calendar, so you never double-book.</b>
@@ -192,7 +192,7 @@ const S=[
 ["B1","Running out","Banner with the pace; 2,000 preselected; shown after the dashboard loads.","app.saarathi.io"],
 ["B2","Used up: callback form takes over","Same fact in banner and email; pick a pack, one buy button.","app.saarathi.io"],
 ["B3","Plan payment failed","No pack offer. Only the fix.","app.saarathi.io/billing"],
-["B4","After the 4th lead download","Appears after the download, not before. Later feature.","app.saarathi.io/leads"],
+["B4","New leads exported on a 3rd day or later","Shown after the download, never before. Wording is the governed template. Later feature.","app.saarathi.io/leads"],
 ["B5","Confirming an appointment by hand","Inline under Confirm. Later feature.","app.saarathi.io/leads/ravi"],
 ["B6","UPI declined for the amount","The reason; pick card or netbanking, one pay button.","app.saarathi.io"],
 ["C1","R1 · 80% of the plan used","Banner and email. No buy button yet.","app.saarathi.io"],
