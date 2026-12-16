@@ -1,0 +1,218 @@
+<meta charset="utf-8">
+<title>Enquiry assistant widget · storyboard (M3b)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* storyboard page (premium reference look: off-white, serif display, near-black) */
+  --page:#f6f5f2; --ink:#111; --mute:#6b6b68; --line:#e2e0db;
+  /* widget tokens — every value comes from the client's config; these are the sample client's */
+  --w-brand:#1f4d3a; --w-brand-ink:#fff; --w-bg:#fff; --w-soft:#f3f2ee; --w-ink:#161616; --w-mute:#6f6e6a; --w-line:#e4e2dc;
+  --w-radius:14px; --serif:'Newsreader',Georgia,serif; --sans:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box} body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 var(--sans)}
+header{padding:56px 48px 24px;max-width:1280px;margin:auto}
+h1{font:400 48px/1.08 var(--serif);margin:0 0 12px;letter-spacing:-.01em}
+.lede{color:var(--mute);max-width:720px;margin:0}
+.flow{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 0}
+.flow span{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:4px 10px;background:#fff}
+section{max-width:1280px;margin:auto;padding:28px 48px;border-top:1px solid var(--line)}
+h2{font:400 28px/1.2 var(--serif);margin:0 0 4px} .cap{color:var(--mute);margin:0 0 18px;max-width:760px}
+.row{display:flex;gap:40px;align-items:flex-start;flex-wrap:wrap}
+.note{font-size:13px;color:var(--mute);max-width:300px;border-left:2px solid var(--ink);padding-left:12px}
+.note b{color:var(--ink)} .q{border-left-color:#b4561c} .q b{color:#b4561c}
+/* frames */
+.phone{width:300px;height:620px;border-radius:40px;background:#111;padding:10px;position:relative;flex:none}
+.phone:before{content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%);width:110px;height:24px;background:#111;border-radius:0 0 14px 14px;z-index:5}
+.pv{width:100%;height:100%;border-radius:31px;overflow:hidden;position:relative;background:#fbfaf7}
+.browser{width:760px;height:500px;border-radius:12px;background:#fff;box-shadow:0 1px 0 var(--line),0 20px 50px rgba(0,0,0,.08);overflow:hidden;position:relative;flex:none;border:1px solid var(--line)}
+.bar{height:36px;background:#efeee9;display:flex;align-items:center;gap:6px;padding:0 12px}
+.bar i{width:10px;height:10px;border-radius:50%;background:#cfcdc6;display:block}
+.url{margin-left:14px;background:#fff;border-radius:6px;font-size:11px;color:#777;padding:3px 12px;width:300px}
+/* sample client site */
+.site{padding:18px 20px;font-family:var(--sans);color:#2a2a2a}
+.site .logo{font:500 18px var(--serif);color:var(--w-brand)}
+.site .nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;font-size:11px;color:#777}
+.site .hero{height:120px;border-radius:10px;background:linear-gradient(135deg,#d9d3c4,#b9b19d);margin-bottom:14px}
+.site h3{font:400 22px/1.2 var(--serif);margin:0 0 6px} .site p{font-size:12px;color:#777;margin:0 0 10px}
+.site .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.site .grid div{height:90px;border-radius:8px;background:#e9e5db}
+.dim:after{content:"";position:absolute;inset:0;background:rgba(17,17,17,.28)}
+/* widget atoms */
+.launch{position:absolute;right:16px;bottom:18px;display:flex;align-items:center;gap:8px;background:var(--w-brand);color:var(--w-brand-ink);border-radius:99px;padding:0 18px 0 14px;height:48px;font:500 14px var(--sans);box-shadow:0 8px 24px rgba(0,0,0,.18);z-index:6}
+.launch svg{width:20px;height:20px}
+.panel{position:absolute;z-index:7;background:var(--w-bg);color:var(--w-ink);display:flex;flex-direction:column;font-family:var(--sans)}
+.panel.m{inset:0;border-radius:31px;padding-top:30px}
+.panel.d{right:18px;bottom:18px;width:360px;height:420px;border-radius:var(--w-radius);box-shadow:0 18px 50px rgba(0,0,0,.2);border:1px solid var(--w-line)}
+.ph{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--w-line)}
+.av{width:32px;height:32px;border-radius:50%;background:var(--w-brand);color:var(--w-brand-ink);display:grid;place-items:center;font:500 14px var(--serif)}
+.ph .t{flex:1;line-height:1.2}.ph .t b{display:block;font:500 15px var(--serif)}.ph .t small{color:var(--w-mute);font-size:11px}
+.x{width:44px;height:44px;display:grid;place-items:center;color:var(--w-mute);font-size:20px;margin:-6px -8px -6px 0}
+.body{flex:1;overflow:hidden;padding:14px;display:flex;flex-direction:column;gap:8px;background:var(--w-bg)}
+.b{max-width:84%;padding:9px 12px;border-radius:14px;font-size:13px;line-height:1.45}
+.b.a{background:var(--w-soft);border-bottom-left-radius:4px;align-self:flex-start}
+.b.v{background:var(--w-brand);color:var(--w-brand-ink);border-bottom-right-radius:4px;align-self:flex-end}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{border:1px solid var(--w-line);border-radius:99px;padding:0 12px;font-size:12px;min-height:44px;display:flex;align-items:center;background:#fff}
+.typing{align-self:flex-start;background:var(--w-soft);border-radius:14px;padding:12px 14px;display:flex;gap:4px}.typing i{width:6px;height:6px;border-radius:50%;background:#a9a79f;display:block}
+.inp{display:flex;gap:8px;padding:10px 12px 14px;border-top:1px solid var(--w-line)}
+.inp div{flex:1;min-height:44px;border:1px solid var(--w-line);border-radius:12px;padding:0 12px;display:flex;align-items:center;font-size:13px;color:#9a988f}
+.send{width:44px;height:44px;border-radius:12px;background:var(--w-brand);color:var(--w-brand-ink);display:grid;place-items:center}
+.send.off{opacity:.35}
+.card{border:1px solid var(--w-line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;background:#fff}
+.card h4{margin:0;font:500 15px var(--serif)} .card p{margin:0;font-size:12px;color:var(--w-mute)}
+.f{min-height:44px;border:1px solid var(--w-line);border-radius:10px;padding:0 12px;display:flex;align-items:center;font-size:13px;color:#9a988f}
+.f.filled{color:var(--w-ink)}
+.cta{min-height:44px;border-radius:10px;background:var(--w-brand);color:var(--w-brand-ink);display:grid;place-items:center;font:500 14px var(--sans)}
+.fine{font-size:11px;color:var(--w-mute)} .fine u{color:var(--w-ink)}
+.ok{display:flex;gap:8px;align-items:flex-start}.ok i{width:22px;height:22px;border-radius:50%;background:var(--w-brand);color:#fff;display:grid;place-items:center;font-style:normal;font-size:12px;flex:none}
+.err{border:1px solid #e3b9a6;background:#fbf1ec;color:#7a2e12;border-radius:10px;padding:8px 10px;font-size:12px}
+.foot{font-size:10px;color:#b0aea6;text-align:center;padding:0 0 8px}
+.label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 8px}
+.alt{--w-brand:#8a3b12}
+</style>
+
+<header>
+  <p class="label">Saarathi managed · M3b · design for approval · 16 Dec 2026</p>
+  <h1>Enquiry assistant widget</h1>
+  <p class="lede">What a visitor sees on a client's website. Everything is in the client's brand: name, colours, assistant name and greeting come from the client's config. The visitor never sees the word Saarathi. The client here, "Indigo &amp; Oak", is a made-up sample shop.</p>
+  <div class="flow"><span>01 Closed</span><span>→ 02 Opened</span><span>→ 03 Answering</span><span>→ 04 Hand to a person</span><span>→ 05 Callback booked</span><span>· 06 Allowance used up</span><span>· 07 Send failed</span><span>· 08 Switched off</span><span>· 09 Another brand</span></div>
+</header>
+
+<!-- 01 -->
+<section>
+  <h2>01 · Closed</h2>
+  <p class="cap">A small labelled button sits bottom-right. It never pops open by itself and never covers the site's own buttons.</p>
+  <div class="row">
+    <div class="phone"><div class="pv"><div class="site" style="padding-top:44px">
+      <div class="nav"><span class="logo">Indigo &amp; Oak</span><span>☰</span></div>
+      <div class="hero"></div><h3>Handwoven cotton, made in Jaipur</h3><p>Bedsheets, quilts and table linen.</p><div class="grid"><div></div><div></div><div></div></div></div>
+      <div class="launch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H9l-5 4z"/></svg>Ask us</div></div></div>
+    <div class="browser"><div class="bar"><i></i><i></i><i></i><span class="url">indigoandoak.example</span></div><div class="site">
+      <div class="nav"><span class="logo">Indigo &amp; Oak</span><span>Shop · Quilts · Bedsheets · About · Contact</span></div>
+      <div class="hero" style="height:170px"></div><h3>Handwoven cotton, made in Jaipur</h3><p>Bedsheets, quilts and table linen, shipped across India.</p><div class="grid"><div></div><div></div><div></div></div></div>
+      <div class="launch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H9l-5 4z"/></svg>Ask us</div></div>
+    <div class="note"><b>Config:</b> button text, position (right/left), brand colour. <br><b>Size:</b> 48 px tall, label visible (not an icon-only bubble).</div>
+  </div>
+</section>
+
+<!-- 02 -->
+<section>
+  <h2>02 · Opened</h2>
+  <p class="cap">Phone: a full-screen sheet. Desktop: a 360 px panel. Greeting plus three starter questions taken from the client's own pages.</p>
+  <div class="row">
+    <div class="phone"><div class="pv"><div class="panel m">
+      <div class="ph"><div class="av">M</div><div class="t"><b>Meera</b><small>Indigo &amp; Oak · usually replies at once</small></div><div class="x">×</div></div>
+      <div class="body"><div class="b a">Hi! I'm Meera from Indigo &amp; Oak. Ask me about sizes, fabric care, delivery or an order.</div>
+        <div class="chips"><span>Do you ship to Bengaluru?</span><span>King-size quilt sizes</span><span>Return policy</span></div></div>
+      <div class="inp"><div>Type your question</div><span class="send off">↑</span></div><div class="foot">Answers come from an AI assistant</div></div></div></div>
+    <div class="browser dim"><div class="bar"><i></i><i></i><i></i><span class="url">indigoandoak.example</span></div><div class="site">
+      <div class="nav"><span class="logo">Indigo &amp; Oak</span><span>Shop · Quilts · Bedsheets · About · Contact</span></div><div class="hero" style="height:170px"></div><h3>Handwoven cotton, made in Jaipur</h3><div class="grid"><div></div><div></div><div></div></div></div>
+      <div class="panel d" style="z-index:9">
+      <div class="ph"><div class="av">M</div><div class="t"><b>Meera</b><small>Indigo &amp; Oak · usually replies at once</small></div><div class="x">×</div></div>
+      <div class="body"><div class="b a">Hi! I'm Meera from Indigo &amp; Oak. Ask me about sizes, fabric care, delivery or an order.</div>
+        <div class="chips"><span>Do you ship to Bengaluru?</span><span>King-size quilt sizes</span><span>Return policy</span></div></div>
+      <div class="inp"><div>Type your question</div><span class="send off">↑</span></div><div class="foot">Answers come from an AI assistant</div></div></div>
+    <div class="note"><b>Config:</b> assistant name, greeting, starter questions (agent suggests, client confirms). <br><b>Always shown:</b> "Answers come from an AI assistant" (no Saarathi name).</div>
+  </div>
+</section>
+
+<!-- 03 -->
+<section>
+  <h2>03 · Answering</h2>
+  <p class="cap">Short answers from the client's own pages, with a link to the page it came from. Three dots while it thinks.</p>
+  <div class="row">
+    <div class="phone"><div class="pv"><div class="panel m">
+      <div class="ph"><div class="av">M</div><div class="t"><b>Meera</b><small>Indigo &amp; Oak</small></div><div class="x">×</div></div>
+      <div class="body"><div class="b v">Do you ship to Bengaluru? How long?</div>
+        <div class="b a">Yes. Bengaluru orders usually arrive in 4–6 working days, and shipping is free above ₹2,000. <br><u style="font-size:12px">Shipping &amp; delivery →</u></div>
+        <div class="b v">Is the king quilt machine washable?</div><div class="typing"><i></i><i></i><i></i></div></div>
+      <div class="inp"><div>Type your question</div><span class="send">↑</span></div></div></div></div>
+    <div class="note"><b>Sample answer text</b> is illustrative; real answers come only from the client's knowledge file. <br><b>Not sure?</b> It says so and offers 04, never guesses.</div>
+  </div>
+</section>
+
+<!-- 04 -->
+<section>
+  <h2>04 · Hand to a person</h2>
+  <p class="cap">When the visitor asks for a person, or the question is outside what the assistant knows, it offers a callback.</p>
+  <div class="row">
+    <div class="phone"><div class="pv"><div class="panel m">
+      <div class="ph"><div class="av">M</div><div class="t"><b>Meera</b><small>Indigo &amp; Oak</small></div><div class="x">×</div></div>
+      <div class="body"><div class="b v">Can someone call me about a bulk order for a hotel?</div>
+        <div class="b a">That's best handled by our team. Leave your number and they'll call you.</div>
+        <div class="card"><h4>Get a call back</h4><div class="f filled">Ravi</div><div class="f filled">+91 98xxx xxx12</div><div class="f">Best time (optional)</div>
+          <div class="cta">Request a call</div><p class="fine">Indigo &amp; Oak will use this only to call you back. <u>Privacy</u></p></div></div>
+      <div class="inp"><div>Type your question</div><span class="send off">↑</span></div></div></div></div>
+    <div class="note"><b>Config:</b> handover triggers, callback hours, who gets the alert. <br><b>Privacy link</b> = the client's own privacy page.</div>
+    <div class="note q"><b>Your call:</b> should the callback form also ask "I am 18 or older", as on saarathi.io? I recommend yes, as a tick-box above the button.</div>
+  </div>
+</section>
+
+<!-- 05 -->
+<section>
+  <h2>05 · Callback booked</h2>
+  <p class="cap">A plain confirmation with when to expect the call. The chat stays open for more questions.</p>
+  <div class="row">
+    <div class="phone"><div class="pv"><div class="panel m">
+      <div class="ph"><div class="av">M</div><div class="t"><b>Meera</b><small>Indigo &amp; Oak</small></div><div class="x">×</div></div>
+      <div class="body"><div class="b v">Can someone call me about a bulk order for a hotel?</div>
+        <div class="card"><div class="ok"><i>✓</i><div><h4>Done, Ravi</h4><p>Our team will call +91 98xxx xxx12 today before 7 PM.</p></div></div></div>
+        <div class="b a">Anything else I can help with meanwhile?</div></div>
+      <div class="inp"><div>Type your question</div><span class="send off">↑</span></div></div></div></div>
+    <div class="note"><b>Promise text</b> comes from the client's callback hours in config ("today before 7 PM" / "tomorrow morning").</div>
+  </div>
+</section>
+
+<!-- 06 -->
+<section>
+  <h2>06 · Monthly chats used up</h2>
+  <p class="cap">At the cap with no top-up, the widget never goes silent: it switches to taking name and number for a callback.</p>
+  <div class="row">
+    <div class="phone"><div class="pv"><div class="panel m">
+      <div class="ph"><div class="av">M</div><div class="t"><b>Meera</b><small>Indigo &amp; Oak</small></div><div class="x">×</div></div>
+      <div class="body"><div class="b a">Hi! Our team would love to help. Leave your name and number and we'll call you back.</div>
+        <div class="card"><h4>Get a call back</h4><div class="f">Your name</div><div class="f">Mobile number</div><div class="f">What's it about? (optional)</div><div class="cta">Request a call</div><p class="fine">Indigo &amp; Oak will use this only to call you back. <u>Privacy</u></p></div></div>
+      <div class="foot">Answers come from an AI assistant</div></div></div></div>
+    <div class="note"><b>Visitor never sees</b> "limit reached" or any plan wording. The client gets the 80% and 100% emails (M8).</div>
+  </div>
+</section>
+
+<!-- 07 -->
+<section>
+  <h2>07 · Send failed</h2>
+  <p class="cap">If a message can't be sent, the visitor's text stays in the box and one clear line says what to do.</p>
+  <div class="row">
+    <div class="phone"><div class="pv"><div class="panel m">
+      <div class="ph"><div class="av">M</div><div class="t"><b>Meera</b><small>Indigo &amp; Oak</small></div><div class="x">×</div></div>
+      <div class="body"><div class="b v">Is the king quilt machine washable?</div>
+        <div class="err">That didn't send. Check your connection and tap send again.</div></div>
+      <div class="inp"><div style="color:var(--w-ink)">Is the king quilt machine washable?</div><span class="send">↑</span></div></div></div></div>
+    <div class="note"><b>Same pattern</b> as the saarathi.io form: "Sending…" while it sends, the button locked so a second tap can't send twice.</div>
+  </div>
+</section>
+
+<!-- 08 -->
+<section>
+  <h2>08 · Switched off</h2>
+  <p class="cap">When the client switches the assistant off, the button disappears and their site looks exactly as it did before.</p>
+  <div class="row">
+    <div class="phone"><div class="pv"><div class="site" style="padding-top:44px">
+      <div class="nav"><span class="logo">Indigo &amp; Oak</span><span>☰</span></div><div class="hero"></div><h3>Handwoven cotton, made in Jaipur</h3><p>Bedsheets, quilts and table linen.</p><div class="grid"><div></div><div></div><div></div></div></div></div></div>
+    <div class="note"><b>Also used</b> if the client's subscription is suspended (M9), or the page's domain isn't the client's proven domain (M4).</div>
+  </div>
+</section>
+
+<!-- 09 -->
+<section>
+  <h2>09 · Another client's brand</h2>
+  <p class="cap">Same widget, different config: colour, name and greeting change; layout and behaviour stay the same.</p>
+  <div class="row">
+    <div class="browser alt dim"><div class="bar"><i></i><i></i><i></i><span class="url">terracottakitchen.example</span></div><div class="site">
+      <div class="nav"><span class="logo">Terracotta Kitchen</span><span>Menu · Catering · Book a table</span></div><div class="hero" style="height:170px;background:linear-gradient(135deg,#e5c9b3,#c48f6c)"></div><h3>Catering for 20 to 500 guests</h3><div class="grid"><div></div><div></div><div></div></div></div>
+      <div class="panel d" style="z-index:9">
+      <div class="ph"><div class="av">A</div><div class="t"><b>Arjun</b><small>Terracotta Kitchen · usually replies at once</small></div><div class="x">×</div></div>
+      <div class="body"><div class="b a">Namaste! I'm Arjun. Planning an event? Tell me the date and number of guests.</div>
+        <div class="chips"><span>Menu for 100 guests</span><span>Do you serve Whitefield?</span><span>Jain options</span></div></div>
+      <div class="inp"><div>Type your question</div><span class="send off">↑</span></div><div class="foot">Answers come from an AI assistant</div></div></div>
+    <div class="note"><b>Brand colours</b> are checked for contrast when the client sets them (text on brand ≥ 4.5:1), or the agent suggests a darker shade.</div>
+  </div>
+</section>
