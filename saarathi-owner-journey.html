@@ -1,0 +1,199 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Owner journey · storyboard (managed enquiry assistant)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--page:#f6f5f2;--ink:#111;--mute:#6b6b68;--line:#e2e0db;--soft:#efeee9;--ok:#1f4d3a;--warn:#8a5a12;--bad:#8a2b12;
+  --w-brand:#1f4d3a;--w-brand-ink:#fff;--w-soft:#f3f2ee;--w-line:#e4e2dc;--serif:'Newsreader',Georgia,serif;--sans:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 var(--sans)}
+header{padding:56px 48px 24px;max-width:1280px;margin:auto}
+h1{font:400 48px/1.08 var(--serif);margin:0 0 12px;letter-spacing:-.01em}
+.lede{color:var(--mute);max-width:760px;margin:0}
+.label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 8px}
+.flow{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 0}.flow a{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:4px 10px;background:#fff;color:var(--ink);text-decoration:none}
+section{max-width:1280px;margin:auto;padding:28px 48px;border-top:1px solid var(--line)}
+h2{font:400 28px/1.2 var(--serif);margin:0 0 4px}.cap{color:var(--mute);margin:0 0 18px;max-width:760px}
+.row{display:flex;gap:40px;align-items:flex-start;flex-wrap:wrap}
+.note{font-size:13px;color:var(--mute);max-width:260px;border-left:2px solid var(--ink);padding-left:12px}.note b{color:var(--ink)}
+.phone{width:300px;height:620px;border-radius:40px;background:#111;padding:10px;position:relative;flex:none}
+.phone:before{content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%);width:110px;height:24px;background:#111;border-radius:0 0 14px 14px;z-index:5}
+.pv{width:100%;height:100%;border-radius:31px;overflow:hidden;background:#fbfaf7;container-type:inline-size;padding-top:34px}
+.browser{width:760px;height:500px;border-radius:12px;background:#fbfaf7;box-shadow:0 1px 0 var(--line),0 20px 50px rgba(0,0,0,.08);overflow:hidden;flex:none;border:1px solid var(--line)}
+.bar{height:36px;background:#efeee9;display:flex;align-items:center;gap:6px;padding:0 12px}.bar i{width:10px;height:10px;border-radius:50%;background:#cfcdc6;display:block}
+.url{margin-left:14px;background:#fff;border-radius:6px;font-size:11px;color:#777;padding:3px 12px;width:320px}
+.bv{height:464px;container-type:inline-size;overflow:hidden}
+/* app atoms (owner-facing, Saarathi look) */
+.app{padding:14px 16px;font-size:13px;height:100%;display:flex;flex-direction:column;gap:10px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.brand{font:500 18px var(--serif)}.top small{color:var(--mute);font-size:11px}
+.h{font:400 22px/1.15 var(--serif);margin:2px 0 0}.sub{color:var(--mute);font-size:12px;margin:0}
+.f{min-height:44px;border:1px solid var(--line);border-radius:8px;padding:0 12px;display:flex;align-items:center;background:#fff;color:#9a988f}.f.x{color:var(--ink)}
+.btn{min-height:44px;border-radius:6px;background:var(--ink);color:#fff;display:inline-grid;place-items:center;padding:0 18px;font-weight:500}
+.btn.o{background:#fff;color:var(--ink);border:1px solid var(--ink)}.btn.dis{opacity:.35}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.card h4{margin:0;font:500 15px var(--serif)}.card p{margin:0;font-size:12px;color:var(--mute)}
+.tick{display:flex;gap:8px;align-items:center;font-size:12px;min-height:44px}.tick i{width:20px;height:20px;border:1.5px solid var(--ink);border-radius:4px;display:grid;place-items:center;font-style:normal;font-size:12px}
+.tick i.on{background:var(--ink);color:#fff}
+.code{display:flex;gap:6px}.code span{width:36px;height:44px;border:1px solid var(--line);border-radius:8px;background:#fff;display:grid;place-items:center;font:500 18px var(--sans)}
+.prog{height:6px;background:var(--line);border-radius:9px;overflow:hidden}.prog i{display:block;height:100%;background:var(--ink)}
+.step{display:flex;gap:8px;align-items:center;font-size:12px}.step b{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:10px;color:#fff;background:var(--ink);flex:none}.step.w b{background:#fff;border:1.5px solid var(--ink);color:var(--ink)}.step.p{color:var(--mute)}.step.p b{background:var(--line)}
+.grid{display:grid;grid-template-columns:1fr;gap:10px}
+@container (min-width:600px){.grid{grid-template-columns:1fr 1fr}.grid.c3{grid-template-columns:1fr 1fr 1fr}.app{padding:18px 26px}.h{font-size:28px}}
+.b{max-width:86%;padding:8px 11px;border-radius:13px;font-size:12px;line-height:1.4}.b.a{background:var(--w-soft);align-self:flex-start;border-bottom-left-radius:4px}.b.v{background:var(--w-brand);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.chat{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid var(--w-line);border-radius:12px;padding:10px}
+.chat .ph{display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--w-line);padding-bottom:8px}.av{width:26px;height:26px;border-radius:50%;background:var(--w-brand);color:#fff;display:grid;place-items:center;font:500 12px var(--serif)}
+.pill{font-size:11px;border:1px solid var(--line);border-radius:99px;padding:2px 9px;background:#fff;align-self:flex-start}
+.pill.ok{border-color:var(--ok);color:var(--ok)}.pill.warn{border-color:var(--warn);color:var(--warn)}.pill.bad{border-color:var(--bad);color:var(--bad)}
+.kv{display:flex;justify-content:space-between;gap:8px;font-size:12px;border-bottom:1px solid var(--line);padding:6px 0}.kv:last-child{border:0}.kv span{color:var(--mute)}
+.mono{font:12px/1.4 ui-monospace,Menlo,monospace;background:#111;color:#eee;border-radius:8px;padding:10px;word-break:break-all}
+.stat{font:400 30px/1 var(--serif)}
+.side{display:none}
+@container (min-width:600px){.withside{display:grid;grid-template-columns:150px 1fr;height:100%}.side{display:flex;flex-direction:column;gap:4px;background:#111;color:#ddd;padding:16px 12px;font-size:12px}.side .brand{color:#fff;margin-bottom:10px}.side span{padding:6px 8px;border-radius:6px}.side span.on{background:#2a2a2a;color:#fff}}
+.row2{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.mail{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:12px;display:flex;flex-direction:column;gap:6px}.mail .from{color:var(--mute);font-size:11px}
+</style>
+
+<header>
+  <p class="label">Saarathi managed · owner journey · design for approval · 16 Dec 2026</p>
+  <h1>From a URL to a live assistant</h1>
+  <p class="lede">What a business owner sees, start to finish. The visitor side is the widget storyboard. Each screen cites its source in the design doc (2026-12-16-e2e-chatbot-design.md, section a). "Indigo &amp; Oak" is a made-up sample shop. Owner screens carry the Saarathi name; the visitor widget never does.</p>
+  <div class="flow" id="flow"></div>
+</header>
+<main id="main"></main>
+
+<template id="s01"><div class="app"><div class="top"><span class="brand">Saarathi</span><small>Free demo</small></div>
+ <p class="h">See your own website assistant in a few minutes</p><p class="sub">We read up to 20 public pages of your site. No store or system access. Nothing is installed.</p>
+ <div class="f x">indigoandoak.example</div><div class="card"><p>Looks like: <b style="color:#111">Wix</b> · <u>not right? pick your platform</u></p></div><span class="btn">Build my demo</span></div></template>
+
+<template id="s02"><div class="app"><div class="top"><span class="brand">Saarathi</span><small>Step 1 of 2</small></div>
+ <p class="h">Check your email</p><p class="sub">We sent a 6-digit code to ravi@indigoandoak.example</p>
+ <div class="code"><span>4</span><span>8</span><span>1</span><span>0</span><span></span><span></span></div>
+ <div class="tick"><i class="on">✓</i>I am 18 or older</div>
+ <span class="btn">Continue</span><p class="sub">Your email is kept 180 days after your last visit unless you sign up. <u>Privacy</u></p></div></template>
+
+<template id="s03"><div class="app"><div class="top"><span class="brand">Saarathi</span><small>Building</small></div>
+ <p class="h">Building Indigo &amp; Oak's assistant</p>
+ <div class="prog"><i style="width:62%"></i></div>
+ <div class="step"><b>✓</b>Read your homepage</div><div class="step w"><b>·</b>Reading your pages: 14 of 20</div>
+ <div class="step p"><b>3</b>Finding nearby competitors</div><div class="step p"><b>4</b>Writing answers from your pages</div>
+ <div class="card"><p>One page asked us not to read it. We skipped it. You can paste its text later.</p></div></div></template>
+
+<template id="s04"><div class="app"><div class="top"><span class="brand">Saarathi</span><span class="pill ok">Demo ready</span></div>
+ <p class="h">Meet Meera, your assistant</p>
+ <div class="grid"><div class="chat"><div class="ph"><span class="av">M</span><b style="font:500 14px var(--serif)">Meera · Indigo &amp; Oak</b></div>
+  <div class="b a">Hi! Ask me about sizes, fabric care, delivery or an order.</div><div class="b v">Do you ship to Bengaluru?</div><div class="b a">Yes, 4–6 working days. Free above ₹2,000. <u>Shipping →</u></div></div>
+ <div class="card"><h4>What we found</h4><p>1. Two nearby shops show delivery times on product pages; yours are only on the FAQ.</p><p>2. No care guide for quilts. Meera will say "I'm not sure" here.</p><p>3. Bulk orders: no page. Meera offers a callback.</p></div></div></div></template>
+
+<template id="s05"><div class="app"><div class="top"><span class="brand">Saarathi</span><span class="pill">7 of 10 test chats left</span></div>
+ <p class="h">Try it like a customer would</p>
+ <div class="chat"><div class="b v">Is the king quilt machine washable?</div><div class="b a">I'm not sure about that. Our team can call you back.</div>
+ <div class="card"><p><b style="color:#111">Add the right answer?</b> "Gentle cycle, cold water, dry in shade."</p><div class="row2"><span class="btn o">Save answer</span></div></div></div>
+ <span class="btn">Go live with Meera</span></div></template>
+
+<template id="s06"><div class="app"><div class="top"><span class="brand">Saarathi</span><small>Set up · 4 of 7</small></div>
+ <p class="h">Let's set Meera up together</p>
+ <div class="b a" style="max-width:100%">When should your team call people back?</div><div class="b v">Mon–Sat, 10 to 7</div>
+ <div class="card"><h4>Callback hours</h4><div class="kv"><span>Days</span>Mon–Sat</div><div class="kv"><span>Hours</span>10:00 – 19:00 IST</div><div class="row2"><span class="btn">Confirm</span><span class="btn o">Change</span></div></div>
+ <p class="sub">You approve every value for your shop. Prices and limits of your plan are set by Saarathi.</p></div></template>
+
+<template id="s07"><div class="app"><div class="top"><span class="brand">Saarathi</span><small>Payment</small></div>
+ <p class="h">One assistant for Indigo &amp; Oak</p>
+ <div class="card"><div class="kv"><span>Founding price</span>₹12,699 / month</div><div class="kv"><span>GST 18%</span>₹2,285.82</div><div class="kv"><b>Monthly debit</b><b>₹14,984.82</b></div><div class="kv"><span>Included</span>1,500 chats a month</div></div>
+ <div class="f">GSTIN (optional, for a GST invoice)</div>
+ <p class="sub">Paid by UPI AutoPay or card through Razorpay. You get a notice before each debit.</p><span class="btn">Pay ₹14,984.82</span></div></template>
+
+<template id="s08"><div class="app"><div class="top"><span class="brand">Saarathi</span><span class="pill ok">Paid</span></div>
+ <p class="h">Show us the site is yours</p><p class="sub">Meera answers only on a site you've proven. Pick one way.</p>
+ <div class="grid"><div class="card"><h4>Add a site tag</h4><div class="mono">&lt;meta name="site-verify" content="io-7f3a…"&gt;</div><p>Paste it in your site's header, then tap Check.</p><span class="btn o">Check</span></div>
+ <div class="card"><h4>Or use an email at your domain</h4><div class="f x">owner@indigoandoak.example</div><span class="btn o">Send link</span></div></div></div></template>
+
+<template id="s09"><div class="app"><div class="top"><span class="brand">Saarathi</span><span class="pill ok">Site proven</span></div>
+ <p class="h">Two copy-paste steps</p>
+ <div class="card"><h4>1 · Add one DNS record</h4><div class="kv"><span>Type</span>CNAME</div><div class="kv"><span>Name</span>chat</div><div class="kv"><span>Points to</span>clients.saarathi.io</div><span class="pill warn">Waiting for DNS · we check every few minutes</span></div>
+ <div class="card"><h4>2 · Paste on your site (Wix: Settings › Custom code)</h4><div class="mono">&lt;script src="https://chat.indigoandoak.example/w.js" data-key="pk_…" async&gt;&lt;/script&gt;</div></div></div></template>
+
+<template id="s10"><div class="app"><div class="top"><span class="brand">Saarathi</span><span class="pill ok">Live</span></div>
+ <p class="h">Meera is live on indigoandoak.example</p>
+ <div class="step"><b>✓</b>Domain and secure certificate active</div><div class="step"><b>✓</b>Test message answered on your site</div><div class="step w"><b>·</b>Reading your public pages: 86 of up to 200</div>
+ <div class="card"><h4>What your plan covers</h4><p>Public pages of your site, up to 200, refreshed on a set schedule. Prices are quoted "as listed on our site"; Meera never promises stock.</p><p><b style="color:#111">Full catalogue, live stock or your store system?</b> <u>Talk to us about custom work</u></p></div><span class="btn">Open my dashboard</span></div></template>
+
+<template id="s10b"><div class="app"><div class="top"><span class="brand">Saarathi</span><span class="pill warn">Draft v3 · not live</span></div>
+ <p class="h">Check your price list before Meera uses it</p>
+ <p class="sub">412 of 1,000 items · 3 of 20 files. v2 stays live until you approve.</p>
+ <div class="card"><h4>Columns</h4><div class="kv"><span>MRP</span>Price</div><div class="kv"><span>Cost price</span><b style="color:#8a5a00">Internal: never shown</b></div><div class="kv"><span>Supplier</span><b style="color:#8a5a00">Internal: never shown</b></div></div>
+ <div class="card"><h4>Sample answer</h4><p>"Oak bookshelf (4 ft): ₹18,500 as of 16 Dec 2026."</p></div>
+ <div class="row2"><span class="btn">Approve v3</span><span class="btn o">Keep v2</span></div>
+ <p class="sub">Live stock or your store system? <u>Talk to us about custom work</u></p></div></template>
+<template id="s10c"><div class="app"><div class="top"><span class="brand">Saarathi</span><span class="pill warn">Limit reached</span></div>
+ <p class="h">Your plan holds 1,000 items</p>
+ <div class="card"><div class="kv"><span>Items in this upload</span>1,240</div><div class="kv"><span>Included in your plan</span>1,000 items · 20 files</div><div class="kv"><span>Over the limit</span><b>240 items</b></div></div>
+ <div class="row2"><span class="btn">Add more items</span><span class="btn o">Remove items</span></div>
+ <p class="sub">More items is a separate monthly add-on with its own invoice. Nothing is deleted if it ends.</p></div></template>
+<template id="s11"><div class="withside"><div class="side"><span class="brand">Saarathi</span><span class="on">Overview</span><span>Chats</span><span>Leads</span><span>Answers</span><span>Fixes</span><span>Billing</span></div>
+ <div class="app"><div class="top"><span class="brand" style="font-size:16px">Indigo &amp; Oak · December</span><span class="pill">Export</span></div>
+ <div class="grid c3"><div class="card"><p>Chats used</p><span class="stat">1,124</span><div class="prog"><i style="width:75%"></i></div><p>of 1,500</p></div><div class="card"><p>Callback requests</p><span class="stat">38</span><p>2 new today</p></div><div class="card"><p>Fixes waiting</p><span class="stat">3</span><p>from this week's chats</p></div></div>
+ <div class="card"><div class="kv"><b>Ravi · bulk order</b><span class="pill warn">Call by 7 PM</span></div><div class="kv"><b>Anita · return</b><span class="pill ok">Called</span></div></div></div></div></template>
+
+<template id="s12"><div class="app"><div class="top"><span class="brand">Inbox</span><small>10:42</small></div>
+ <div class="mail"><span class="from">Meera (Indigo &amp; Oak) via Saarathi</span><b>New callback request: call by today 7 PM</b><p class="sub">Sign in to see who asked and what about.</p><span class="btn" style="align-self:flex-start">Open lead</span></div>
+ <div class="card"><h4>Ravi · bulk order</h4><div class="kv"><span>Mobile</span>+91 98xxx xxx12</div><div class="kv"><span>18+ confirmed</span>10:41, wording v1</div><div class="row2"><span class="btn">Called</span><span class="btn o">Couldn't reach</span><span class="btn o">Not relevant</span></div></div>
+ <p class="sub">Not marked by 6 PM? We remind you. No name or number ever goes in an email.</p></div></template>
+
+<template id="s13"><div class="app"><div class="top"><span class="brand">Saarathi</span><small>Weekly fixes</small></div>
+ <p class="h">3 questions Meera couldn't answer</p>
+ <div class="card"><p>Asked 9 times: "Do you do custom sizes?"</p><h4>Draft: "Yes, for quilts and bedsheets. Allow 10 extra days."</h4><div class="row2"><span class="btn">Approve</span><span class="btn o">Edit</span><span class="btn o">Skip</span></div></div>
+ <div class="card"><p>Asked 4 times: "COD available?"</p><h4>Draft: "Cash on delivery is available up to ₹5,000."</h4><div class="row2"><span class="btn">Approve</span><span class="btn o">Edit</span></div></div>
+ <p class="sub">Nothing changes on your site until you approve.</p></div></template>
+
+<template id="s14"><div class="app"><div class="top"><span class="brand">Saarathi</span><span class="pill warn">80% used</span></div>
+ <p class="h">Meera has answered 1,200 of 1,500 chats this month</p>
+ <div class="card"><p>At 1,500 Meera keeps taking callback requests, so no visitor is left without a reply.</p><h4>Add 1,000 chats: ₹999 + GST (₹1,178.82), paid once</h4><div class="row2"><span class="btn">Add chats</span></div><div class="tick"><i></i>Send me a one-click link when used up</div><div class="kv"><span>Monthly top-up limit</span>₹2,357.64 (2 top-ups)</div></div>
+ <p class="sub">Unused chats don't carry over to next month.</p></div></template>
+
+<template id="s15"><div class="app"><div class="top"><span class="brand">Saarathi</span><span class="pill bad">Payment failed</span></div>
+ <p class="h">Your monthly payment didn't go through</p>
+ <div class="card"><p>Razorpay will try again over the next 3 days. Meera answers as usual meanwhile.</p><span class="btn" style="align-self:flex-start">Update card or UPI</span></div>
+ <div class="card"><h4>Monthly report · November</h4><div class="kv"><span>Chats</span>1,412</div><div class="kv"><span>Callback requests</span>41</div><div class="kv"><span>Fixes approved</span>7</div></div></div></template>
+
+<template id="s15b"><div class="app"><div class="top"><span class="brand">Saarathi</span><span class="pill bad">Payment stopped</span></div>
+ <p class="h">Meera is only taking callback requests</p>
+ <div class="card"><p>All 3 retries failed. For 7 days visitors can still ask for a call; after that Meera turns off on your site.</p><div class="kv"><span>Unpaid invoice</span>₹14,984.82</div><span class="btn" style="align-self:flex-start">Pay now</span></div>
+ <p class="sub">Pay any time and Meera answers again within minutes.</p></div></template>
+<template id="s16"><div class="app"><div class="top"><span class="brand">Saarathi</span><small>Billing</small></div>
+ <p class="h">Cancel at the end of this month?</p>
+ <div class="card"><div class="kv"><span>Meera stops on your site</span>31 Jan</div><div class="kv"><span>Your chats and leads deleted</span>1 May (90 days later)</div><div class="kv"><span>Invoices kept</span>as tax law requires</div></div>
+ <div class="row2"><span class="btn o">Export everything</span><span class="btn">Cancel subscription</span></div><p class="sub">Want it gone sooner? <u>Delete my data now</u> (confirm with an email code; receipt sent).</p></div></template>
+
+<script>
+const S=[
+["01","Enter your website","Owner types their URL; we guess the platform from one homepage fetch.","indigoandoak.example → saarathi.io/demo","P-URL · RESEARCH §7"],
+["02","Email code + 18+","6-digit code, stored only as a hash; the 180-day prospect clock starts.","saarathi.io/demo/verify","SCOPE §9 C3 · PRIV"],
+["03","Demo being built","Up to 20 pages read; a blocked page is skipped, never worked around.","saarathi.io/demo/build","P-READ · SCOPE M5"],
+["04","Demo ready + findings","Their assistant in their colours, plus 3 gaps found against nearby competitors.","saarathi.io/demo/indigo-oak","P-ASSIST · P-COMP · SCOPE §16"],
+["05","10 test chats","A counter shows test chats left; an unknown answer can be added on the spot.","saarathi.io/demo/indigo-oak/try","BRIEF · M6"],
+["06","Set up with the agent","The onboarding agent asks; the owner confirms each value. Plan values stay with Saarathi.","saarathi.io/setup","R20 · SCOPE §19"],
+["07","Pay","₹12,699 + GST = ₹14,984.82 a month through Razorpay, under the ₹15,000 frictionless limit.","saarathi.io/setup/pay","M9 · SCOPE §10, §18"],
+["08","Prove the site is yours","Site tag or an email at the domain; Meera answers only on a proven site.","saarathi.io/setup/proof","M4"],
+["09","Connect + embed","One CNAME to clients.saarathi.io (subdomains only) and one script tag.","saarathi.io/setup/connect","SCOPE §13 S2, §15 · M5"],
+["10","Live","Checked end to end; up to about 200 public pages are read. Live stock and store systems are custom work.","saarathi.io/setup/live","M5 · SCOPE §21"],
+["10b","Add your price list (optional)","Upload a file, mark internal columns, preview answers, approve. Rollback is one click.","app.saarathi.io/knowledge","Design §k · SCOPE §21"],
+["10c","Upload over the limit","1,000 items and 20 files are included; above that, a separate add-on.","app.saarathi.io/knowledge","Design §k.8 · I-12"],
+["11","Dashboard","Chats, callbacks, allowance and fixes on one page; export any time.","app.saarathi.io","M6 · SCOPE §6"],
+["12","Lead alert","Email at once with no name or number; mark called in one tap; reminders before the promised time.","app.saarathi.io/leads/…","Design (d) · D-18PLUS"],
+["13","Weekly fixes","Drafts from unanswered questions; nothing goes live until the owner approves.","app.saarathi.io/fixes","M7"],
+["14","80% and top-up","Warning at 80%; at the cap visitors get the callback form; 1,000 chats ₹999 + GST, paid once, never on the plan.","app.saarathi.io/usage","M8 · WIDGET 06"],
+["15","Renewal, failure, report","Razorpay retries 3 days; card-change link; monthly report from the same numbers.","app.saarathi.io/billing","M9 · M12 · SCOPE §13 S3"],
+["15b","Payment stopped","After 3 failed retries: callback requests only for the grace period, then off.","app.saarathi.io/billing","M9 · Design row 16 · I-4"],
+["16","Cancel and deletion","Stop date and deletion date (90 days after); delete now is self-serve.","app.saarathi.io/billing/cancel","M13 · PRIV"]];
+const main=document.getElementById('main'),flow=document.getElementById('flow');
+for(const [n,t,c,u,src] of S){
+  const tpl=document.getElementById('s'+n).innerHTML;
+  flow.insertAdjacentHTML('beforeend',`<a href="#o${n}">O${n} ${t}</a>`);
+  main.insertAdjacentHTML('beforeend',`<section id="o${n}"><h2>O${n} · ${t}</h2><p class="cap">${c}</p><div class="row">
+   <div class="phone"><div class="pv">${tpl}</div></div>
+   <div class="browser"><div class="bar"><i></i><i></i><i></i><span class="url">${u}</span></div><div class="bv">${tpl}</div></div>
+   <div class="note"><b>Source:</b> ${src}</div></div></section>`);
+}
+</script>
