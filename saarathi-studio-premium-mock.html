@@ -1,0 +1,423 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Saarathi Studio: S1 and S4 on the FOP design system</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"><style>/* FOP design system v2 (24 Dec 2026). One set of tokens and components; every FOP frame is built only from these.
+   Layout: ServiceTitan Field. Spacing and type: Square. Money screens: Jobber. Colour: the approved blue #4668d6 (AA-adjusted SB Admin 2).
+   Sources per rule: docs/storyboards/fop-refs/craft-notes.md. */
+:root{
+ /* colour: brand */
+ --p:#4668d6;--p-ink:#2f4fb8;--p-tint:#eef2fd;--p-line:#c9d4f6;
+ /* colour: neutrals */
+ --ink:#16181d;--body:#3d424d;--mute:#5b6270;--line:#e4e7ec;--line2:#cfd4dc;--bg:#f2f4f7;--card:#fff;
+ /* colour: status (text on tint) */
+ --ok:#0f6b45;--ok-t:#e3f6ec;--warn:#7a4b00;--warn-t:#fdf0d5;--bad:#b42318;--bad-t:#fdecea;--info:#075e73;--info-t:#dff3f8;--neu:#3d424d;--neu-t:#eceef2;
+ /* type */
+ --f:"Inter","Noto Sans Kannada",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+ /* spacing (4-pt) */
+ --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:20px;--s6:24px;--s8:32px;--s10:40px;
+ /* radii */
+ --r-chip:6px;--r-in:10px;--r-card:14px;--r-sheet:20px;--r-pill:999px;
+ /* elevation */
+ --e1:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.07);
+ --e2:0 -1px 0 #e4e7ec,0 -8px 20px rgba(16,24,40,.06);
+ --e3:0 20px 48px rgba(16,24,40,.22);
+}
+/* ---------- type scale ---------- */
+.t-display{font:800 36px/44px var(--f);color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.t-h1{font:800 28px/34px var(--f);color:var(--ink);letter-spacing:-.02em}
+.t-h2{font:800 20px/26px var(--f);color:var(--ink);letter-spacing:-.01em}
+.t-h3{font:600 17px/24px var(--f);color:var(--ink)}
+.t-body{font:400 16px/24px var(--f);color:var(--body)}
+.t-sm{font:400 14px/20px var(--f);color:var(--body)}
+.t-cap{font:500 12px/16px var(--f);color:var(--mute)}
+.t-over{font:600 12px/16px var(--f);color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
+.num{font-variant-numeric:tabular-nums}
+.ico{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.ico.s16{width:16px;height:16px}.ico.s24{width:24px;height:24px}
+
+/* ---------- device: a fixed 360x800 screen; never stretched ---------- */
+.device{width:384px;padding:12px;border-radius:50px;background:#101217;box-shadow:var(--e3);flex:none;position:relative}
+.screen{width:360px;height:800px;border-radius:38px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column;position:relative;font-family:var(--f);color:var(--body);-webkit-font-smoothing:antialiased}
+.sbar{height:36px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:4px 26px 0;font:600 14px/1 var(--f);color:var(--ink);background:#fff}
+.sbar .bat{display:flex;gap:6px;align-items:center}
+.sbar .bat i{display:block;width:24px;height:12px;border:1.5px solid var(--ink);border-radius:3px;position:relative}
+.sbar .bat i:after{content:"";position:absolute;left:1.5px;top:1.5px;bottom:1.5px;width:62%;background:var(--ink);border-radius:1px}
+.sbar .sig{display:flex;gap:2px;align-items:flex-end;height:12px}.sbar .sig b{width:3px;background:var(--ink);border-radius:1px}
+.scroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+.homeind{height:20px;flex:none;display:grid;place-items:center;background:#fff}.homeind:after{content:"";width:120px;height:5px;border-radius:3px;background:var(--ink)}
+
+/* ---------- app bar ---------- */
+.abar{height:56px;flex:none;display:flex;align-items:center;padding:0 4px;background:#fff;border-bottom:1px solid var(--line)}
+.abar .ttl{flex:1;min-width:0;text-align:center;font:700 17px/24px var(--f);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{width:48px;height:48px;flex:none;display:grid;place-items:center;border-radius:50%;background:none;border:0;color:var(--ink);padding:0;cursor:pointer}
+.abar-lg{flex:none;background:#fff;padding:4px 8px 0 20px}
+.abar-lg .row1{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.abar-lg .row1>div{display:flex}
+
+/* ---------- buttons (all pills) ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:var(--r-pill);font:600 16px/20px var(--f);border:1.5px solid transparent;cursor:pointer;text-decoration:none;white-space:nowrap;text-align:center;background:none}
+.btn.pri{background:var(--p);color:#fff;border-color:var(--p)}
+.btn.sec{background:#fff;color:var(--ink);border-color:var(--line2)}
+.btn.dng{background:#fff;color:var(--bad);border-color:#efb3ab}
+.btn.dngf{background:var(--bad);color:#fff;border-color:var(--bad)}
+.btn.dis,.btn[disabled]{background:var(--neu-t);color:var(--mute);border-color:var(--neu-t);cursor:not-allowed}
+.btn.sm{min-height:44px;padding:0 16px;font-size:15px}
+.btn.grow{flex:1 1 0;min-width:max-content}
+.bbar .btn:not(.round){padding:0 16px} /* gaps 1: a bar label sits on one line (check.py label wrap) */
+.btn.wide{width:100%}
+.btn.round{width:48px;padding:0;flex:none}
+.btn.money{min-height:56px;font-size:17px;border-radius:var(--r-card)}
+
+/* ---------- chips (status) ---------- */
+.chip{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px;border-radius:var(--r-chip);font:600 12px/16px var(--f);white-space:nowrap;background:var(--neu-t);color:var(--neu)}
+.chip .ico{width:14px;height:14px;stroke-width:2.25}
+.chip.pri{background:var(--p-tint);color:var(--p-ink)}.chip.ok{background:var(--ok-t);color:var(--ok)}.chip.warn{background:var(--warn-t);color:var(--warn)}
+.chip.bad{background:var(--bad-t);color:var(--bad)}.chip.info{background:var(--info-t);color:var(--info)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+
+/* ---------- record header card (ServiceTitan) ---------- */
+.rhead{background:#fff;margin:12px 12px 0;border-radius:var(--r-card);box-shadow:var(--e1);padding:16px}
+.rhead .rtitle{margin:10px 0 8px;font:800 24px/30px var(--f);color:var(--ink);letter-spacing:-.02em;overflow-wrap:anywhere}
+.meta{display:flex;align-items:center;gap:8px;font:400 14px/20px var(--f);color:var(--body);margin:4px 0;overflow-wrap:anywhere;min-width:0}
+.meta .ico{width:16px;height:16px;color:var(--mute)}
+.rhead .acts{display:flex;gap:8px;margin-top:14px}
+
+/* ---------- tabs on a record ---------- */
+.tabs{display:flex;background:var(--bg);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none;flex:none;margin-top:8px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{min-height:48px;padding:0 16px;display:flex;align-items:center;font:500 15px/20px var(--f);color:var(--mute);border-bottom:2px solid transparent;text-decoration:none;white-space:nowrap;flex:none}
+.tabs a.on{color:var(--ink);font-weight:600;border-bottom-color:var(--p)}
+.fresh{display:flex;align-items:center;gap:6px;padding:10px 20px;font:500 12px/16px var(--f);color:var(--mute)}
+.fresh .ico{width:16px;height:16px}
+
+/* ---------- section card (full-width white block) ---------- */
+.blk{background:#fff;padding:20px;margin-top:8px}
+.blk:first-child{margin-top:0}
+.blk-h{display:flex;align-items:center;gap:8px;margin:0 0 12px;min-height:24px}
+/* section titles are small grey overlines; only the record title and content-titles (.big) are large (craft-notes 13, red team M9) */
+.blk-h .t-h2{flex:1;min-width:0;font:700 13px/18px var(--f);letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
+.blk-h .t-h2.big{font:800 18px/24px var(--f);letter-spacing:-.01em;text-transform:none;color:var(--ink)}
+.blk-h .done{color:#12804f}
+.blk-h a{font:600 15px/20px var(--f);color:var(--p-ink);text-decoration:none;min-height:44px;min-width:44px;display:flex;align-items:center;justify-content:flex-end;margin:-10px 0}
+.blk p{margin:0;font:400 15px/22px var(--f);color:var(--body);overflow-wrap:anywhere}
+
+/* ---------- stepper (job stage) ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.steps div{font:600 13px/18px var(--f);color:var(--mute);padding-top:10px;border-top:4px solid var(--line);overflow-wrap:anywhere}
+.steps div.done{border-top-color:var(--p);color:var(--p-ink)}
+.steps div.now{border-top-color:var(--p);color:var(--ink)}
+
+/* ---------- history ---------- */
+.hist{list-style:none;margin:0;padding:0}
+.hist li{position:relative;padding:0 0 16px 24px;font:500 15px/20px var(--f);color:var(--ink);overflow-wrap:anywhere}
+.hist li:before{content:"";position:absolute;left:4px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--p)}
+.hist li:after{content:"";position:absolute;left:8px;top:18px;bottom:0;width:2px;background:var(--line)}
+.hist li:last-child{padding-bottom:0}.hist li:last-child:after{display:none}
+.hist li span{display:block;font:400 13px/18px var(--f);color:var(--mute);margin-top:2px}
+
+/* ---------- list row ---------- */
+.list{background:#fff}
+.row{display:flex;align-items:center;gap:12px;min-height:72px;padding:12px 16px 12px 20px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit;background:#fff}
+.av{width:40px;height:40px;border-radius:50%;background:var(--p-tint);color:var(--p-ink);display:grid;place-items:center;font:600 14px var(--f);flex:none}
+.row .m{flex:1;min-width:0}
+.row .m b{font:600 16px/22px var(--f);color:var(--ink);overflow-wrap:anywhere}
+/* long names: 2 lines then an ellipsis; the full text shows on the record (craft-notes 12) */
+.row .m b,.row .m span,.clamp2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.row .m span{font:400 14px/20px var(--f);color:var(--mute);overflow-wrap:anywhere}
+.row .r{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none}
+.row .chev{color:var(--mute)}
+.seg{display:flex;gap:8px;padding:12px 20px;overflow-x:auto;scrollbar-width:none;background:#fff;border-bottom:1px solid var(--line)}
+.seg a{min-height:44px;display:inline-flex;align-items:center;gap:6px;padding:0 16px;border-radius:var(--r-pill);border:1.5px solid var(--line2);font:600 14px/20px var(--f);color:var(--body);text-decoration:none;white-space:nowrap;flex:none}
+.seg a.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.seg a i{font-style:normal;font-weight:600;font-size:12px;background:var(--neu-t);color:var(--neu);border-radius:var(--r-pill);padding:0 6px}
+.seg a.on i{background:#3a3f4a;color:#fff}
+.search{display:flex;align-items:center;gap:8px;min-height:44px;margin:12px 12px 0 0;padding:0 14px;border-radius:var(--r-in);background:var(--bg);font:400 15px var(--f);color:var(--mute)}
+
+/* ---------- money (Jobber pattern) ---------- */
+.money{background:#fff;padding:24px 20px;text-align:center}
+.money .t-over{margin:0 0 6px}
+.money .t-display{margin:0 0 10px}
+.money .sub{font:400 14px/20px var(--f);color:var(--mute);margin:10px 0 0}
+.mline{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font:400 15px/22px var(--f);color:var(--body)}
+.mline>span:first-child{min-width:0;overflow-wrap:anywhere}
+.mline b{font-weight:600;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.mline.tot{border-bottom:0;padding-top:16px;font:700 18px/24px var(--f);color:var(--ink)}
+.mline.tot b{font-weight:700}
+.divlbl{display:flex;align-items:center;gap:12px;margin:20px 0 12px;font:600 12px/16px var(--f);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.divlbl:before,.divlbl:after{content:"";flex:1;height:1px;background:var(--line2)}
+.ticks{display:flex;flex-direction:column;gap:4px}
+.tick{display:flex;align-items:center;gap:10px;min-height:32px;font:500 15px var(--f);color:var(--ink)}
+.tick .ico{color:#12804f}
+
+/* ---------- sticky bottom action bar and bottom tab bar (never both) ---------- */
+.bbar{flex:none;background:#fff;box-shadow:var(--e2);padding:12px 16px 4px;display:flex;gap:8px;align-items:center;position:relative;z-index:2}
+.bbar.stack{flex-direction:column;align-items:stretch}
+.tabbar{flex:none;background:#fff;border-top:1px solid var(--line);display:flex;padding:4px 4px 0}
+.tabbar a{flex:1 1 0;min-width:0;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:500 12px/16px var(--f);color:var(--mute);text-decoration:none}
+.tabbar a.on{color:var(--p-ink);font-weight:600}
+.tabbar a span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ---------- states: empty, loading, error, banner ---------- */
+.empty{text-align:center;padding:40px 24px}
+.empty .halo{width:64px;height:64px;border-radius:50%;background:var(--p-tint);color:var(--p-ink);display:grid;place-items:center;margin:0 auto 16px}
+.empty .halo .ico{width:28px;height:28px}
+.empty .t-h3{margin:0 0 6px}.empty p{margin:0 0 20px;font:400 15px/22px var(--f);color:var(--body)}
+.sk{display:block;height:12px;border-radius:6px;background:linear-gradient(90deg,#e8ebf0 25%,#f2f4f7 50%,#e8ebf0 75%);margin:8px 0}
+.sk.h20{height:20px}.sk.w80{width:80%}.sk.w60{width:60%}.sk.w40{width:40%}.sk.w30{width:30%}.sk.av{width:40px;height:40px;border-radius:50%;margin:0;flex:none}
+.alert{display:flex;gap:12px;align-items:flex-start;padding:16px;border-radius:var(--r-card);margin:12px;background:var(--bad-t);color:#7a1a12;font:400 15px/22px var(--f)}
+.alert .ico{color:var(--bad);margin-top:1px}
+.alert b{display:block;font-weight:600;color:#7a1a12}
+.alert .btn{margin-top:12px}
+.alert.ok{background:var(--ok-t);color:#0b4f33}.alert.ok .ico,.alert.ok b{color:var(--ok)}
+.alert.warn{background:var(--warn-t);color:#5c3900}.alert.warn .ico,.alert.warn b{color:var(--warn)}
+.alert.info{background:var(--p-tint);color:#22388a}.alert.info .ico,.alert.info b{color:var(--p-ink)}
+
+/* ---------- desktop shell (1280): sidebar + list pane + record pane ---------- */
+.desk{width:1280px;height:800px;position:relative;display:flex;flex-direction:column;border-radius:12px;overflow:hidden;box-shadow:var(--e3);font-family:var(--f);color:var(--body);background:var(--bg)}
+.desk .chrome{height:40px;flex:none;background:#e9ecf1;display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:1px solid var(--line2)}
+.desk .chrome i{width:11px;height:11px;border-radius:50%;background:#c4c9d3}
+.desk .chrome u{margin-left:14px;width:460px;height:24px;border-radius:var(--r-pill);background:#fff;font:400 12px/24px var(--f);color:var(--mute);padding:0 14px;text-decoration:none}
+.desk .body{flex:1;min-height:0;display:grid;grid-template-columns:232px 384px 1fr}
+.dnav{background:#fff;border-right:1px solid var(--line);padding:20px 12px;display:flex;flex-direction:column;gap:2px}
+.dnav .brand{font:700 17px/24px var(--f);color:var(--ink);padding:0 12px 20px}
+.dnav a{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:var(--r-in);font:500 15px var(--f);color:var(--body);text-decoration:none}
+.dnav a.on{background:var(--p-tint);color:var(--p-ink);font-weight:600}
+.dnav .who{margin-top:auto;padding:16px 12px 0;border-top:1px solid var(--line);font:400 13px/18px var(--f);color:var(--mute)}
+.dnav .who b{display:block;font:600 14px/20px var(--f);color:var(--ink)}
+.dlist{background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.dlist .hd{padding:20px 0 0 20px}
+.dlist .row.on{background:var(--p-tint);box-shadow:inset 3px 0 0 var(--p)}
+.drec{min-height:0;overflow:auto;padding:24px 32px}
+.drec .top{display:flex;flex-direction:column;gap:16px;background:#fff;border-radius:var(--r-card);box-shadow:var(--e1);padding:20px 24px}
+.drec .top .l{flex:1;min-width:0}
+.drec .top .acts{display:flex;gap:8px;flex-wrap:wrap}
+.drec .metas{display:flex;gap:4px 24px;flex-wrap:wrap}
+.drec .tabs{background:none;margin:16px 0 0}
+.drec .cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.drec .blk{border-radius:var(--r-card);margin:0;box-shadow:var(--e1)}
+
+/* ---------- forms ---------- */
+.field{margin:0 0 16px}.field:last-child{margin-bottom:0}
+.field label{display:block;font:600 14px/20px var(--f);color:var(--ink);margin:0 0 6px}
+.in{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;padding:12px 14px;border:1.5px solid var(--line2);border-radius:var(--r-in);background:#fff;font:400 16px/22px var(--f);color:var(--ink);overflow-wrap:anywhere}
+.in.ta{min-height:96px;align-items:flex-start}
+.in.err{border-color:var(--bad);box-shadow:0 0 0 3px var(--bad-t)}
+.help{font:400 13px/18px var(--f);color:var(--mute);margin-top:6px}.help.err{color:var(--bad);font-weight:500}
+.chk{display:flex;align-items:center;gap:12px;min-height:48px;font:500 16px/22px var(--f);color:var(--ink)}
+.chk i{width:24px;height:24px;border-radius:6px;border:1.5px solid var(--line2);display:grid;place-items:center;flex:none}
+.chk i.on{background:var(--p);border-color:var(--p);color:#fff}.chk i .ico{width:16px;height:16px;stroke-width:2.5}
+/* ---------- key-value rows (visit stop, receipt detail) ---------- */
+.kv{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px;padding:10px 0;border-bottom:1px solid var(--line)}
+.kv:last-child{border-bottom:0}
+.kv>span{font:400 14px/20px var(--f);color:var(--mute);flex:none}
+.kv>b{font:500 15px/22px var(--f);color:var(--ink);text-align:right;min-width:0;overflow-wrap:anywhere}
+.blk p.note,.note{font:400 14px/20px var(--f);color:var(--mute);margin:12px 0 0}
+.trust{display:flex;gap:12px;align-items:flex-start;padding:20px;font:400 14px/20px var(--f);color:var(--body)}
+.trust .ico{color:var(--ok);margin-top:1px}
+.amt{font:700 16px/22px var(--f);color:var(--ink);font-variant-numeric:tabular-nums}
+.bigamt{font:800 28px/34px var(--f);color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin:0 0 4px}
+.acts2{display:flex;gap:8px;margin-top:16px}
+/* ---------- before / after (approvals) ---------- */
+.ba{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.ba div{border-radius:var(--r-in);padding:12px 14px;background:var(--bg);font:400 15px/22px var(--f);color:var(--ink);overflow-wrap:anywhere}
+.ba div.new{background:var(--ok-t);color:#0b4f33}
+.ba .lbl{display:block;font:600 12px/16px var(--f);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:2px}
+.ba div.new .lbl{color:var(--ok)}
+/* ---------- chat ---------- */
+.msgs{display:flex;flex-direction:column;gap:12px;padding:16px}
+.msg{max-width:82%;padding:10px 14px;border-radius:18px;font:400 15px/22px var(--f);overflow-wrap:anywhere}
+.msg small{display:block;font:600 12px/16px var(--f);margin-bottom:2px}
+.msg.me{align-self:flex-end;background:var(--p);color:#fff;border-bottom-right-radius:6px}.msg.me small{color:#fff}
+.msg.ai{align-self:flex-start;background:#fff;color:var(--ink);box-shadow:var(--e1);border-bottom-left-radius:6px}.msg.ai small{color:var(--p-ink)}
+.composer{display:flex;gap:8px;align-items:center}
+.composer .in{flex:1;min-width:0;border-radius:var(--r-pill);color:var(--body);background:#fff;border:1px solid #9aa1ad}
+/* ---------- not found ---------- */
+.nf{text-align:center;padding:56px 24px}
+.nf .code{font:800 56px/64px var(--f);color:var(--p-ink);letter-spacing:-.03em;margin-bottom:8px}
+.nf p{font:400 15px/22px var(--f);color:var(--body);margin:6px 0 24px}
+/* ---------- visit photos ---------- */
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.thumb{position:relative;aspect-ratio:4/3;border-radius:var(--r-in);background:linear-gradient(135deg,#dfe4ec,#c9d0dc);display:grid;place-items:center;color:#7d8696;overflow:hidden}
+.thumb>.ico{width:32px;height:32px}
+.thumb .q{position:absolute;top:8px;left:8px}.thumb .lb{position:absolute;left:8px;right:8px;bottom:8px;display:flex}
+.thumb .lb .chip{max-width:100%;overflow:hidden;text-overflow:ellipsis;background:#fff}
+.vrow{display:flex;align-items:center;gap:12px;min-height:48px;border-bottom:1px solid var(--line)}
+.vrow:last-child{border-bottom:0}
+.vrow>span:first-child{font:400 14px/20px var(--f);color:var(--mute);width:84px;flex:none}.vrow>b{font:600 16px/22px var(--f);color:var(--ink);font-variant-numeric:tabular-nums;width:56px;flex:none}
+.wait{display:flex;justify-content:space-between;min-height:40px;align-items:center;border-bottom:1px solid var(--line);font:500 15px/22px var(--f);color:var(--ink)}
+/* ---------- sheets and dialogs ---------- */
+.scrim{position:absolute;inset:0;background:rgba(16,24,40,.48);display:flex;align-items:flex-end;z-index:5}
+.sheet{width:100%;background:#fff;border-radius:var(--r-sheet) var(--r-sheet) 0 0;padding:10px 20px 28px;box-shadow:var(--e3)}
+.sheet .grab{width:40px;height:5px;border-radius:3px;background:var(--line2);margin:0 auto 14px}
+.sheet h2{font:800 20px/26px var(--f);color:var(--ink);margin:0 0 16px;letter-spacing:-.01em}
+.sheet .acts2{margin-top:20px}
+.scrim.center{align-items:center;justify-content:center}
+.sysdlg{width:280px;background:#fff;border-radius:16px;padding:20px;box-shadow:var(--e3)}
+.sysdlg b{display:block;font:600 17px/24px var(--f);color:var(--ink);margin-bottom:6px}.sysdlg p{margin:0 0 16px;font:400 14px/20px var(--f);color:var(--body)}
+.sysdlg .btn{width:100%;margin-top:8px}
+/* ---------- desktop shell, two panes (navigation + page) ---------- */
+.desk .body.two{grid-template-columns:232px 1fr}
+.dmain{min-height:0;overflow:auto;padding:28px 40px 40px}
+.dhead{display:flex;align-items:flex-start;gap:24px}
+.dhead .l{flex:1;min-width:0}
+.dhead .rtitle{font:800 28px/34px var(--f);color:var(--ink);letter-spacing:-.02em;margin:8px 0 6px;overflow-wrap:anywhere}
+.dhead .acts{display:flex;gap:8px;flex:none;flex-wrap:wrap;justify-content:flex-end;max-width:440px;padding-top:4px}
+.dcont{margin-top:20px}
+.dcont .tabs{background:none;margin:0 0 4px}
+.dcont .blk,.dcont .money,.dcont .list,.dcont .msgs{border-radius:var(--r-card);box-shadow:var(--e1);margin-top:16px;overflow:hidden}
+.dcont .msgs{background:var(--bg);box-shadow:none;padding:0}
+.dcont .alert{margin:16px 0 0}
+.dcont .seg{border-radius:var(--r-card) var(--r-card) 0 0}
+.dcont .composer{margin-top:20px}
+.desk .scrim{align-items:center;justify-content:center}
+.desk .sheet{width:480px;border-radius:var(--r-sheet)}.desk .sheet .grab{display:none}
+.desk .body.pub{display:block;overflow:auto}
+.pubcol{width:440px;margin:32px auto;background:var(--bg);border-radius:var(--r-sheet);box-shadow:var(--e1);overflow:hidden}
+.pubcol .pbar{padding:16px 20px;background:#fff}
+.gal figure{margin:0;display:flex;flex-direction:column;gap:8px;min-width:0}
+.gal .chips .chip{white-space:normal;height:auto;min-height:24px;padding:4px 8px}
+.pubcol .pbar b{font:800 17px/24px var(--f);color:var(--ink)}
+.pubcol .pact{padding:16px 20px 24px;background:#fff}
+.dcont .nf{background:#fff;border-radius:var(--r-card);box-shadow:var(--e1)}
+.dcont .empty{background:#fff;border-radius:var(--r-card);box-shadow:var(--e1);margin-top:16px}
+.dcont .blk .empty,.dcont .list .empty{box-shadow:none;margin:0}
+.dcont .trust{background:#fff;border-radius:var(--r-card);box-shadow:var(--e1);margin-top:16px}
+.desk .bbar.inl{box-shadow:none;background:none;padding:0;margin-top:20px}
+
+/* ---------- fix1 (24 Dec, red team of 7b35d46) ---------- */
+.row .m em{display:block;font:400 13px/18px var(--f);font-style:normal;color:var(--mute);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* date strip under a money total (JB raw/jobber-3) */
+.dates{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:#fff;border-top:1px solid var(--line);padding:14px 20px;gap:12px}
+.dates div{min-width:0}.dates span{display:block;font:500 12px/16px var(--f);color:var(--mute)}.dates b{display:block;font:600 14px/20px var(--f);color:var(--ink);font-variant-numeric:tabular-nums}
+/* GST document: tax invoice, quotation, bill of supply (R-406) */
+.doc{background:#fff;padding:20px;margin-top:8px}
+.dhd{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.dseller b,.dto b{display:block;font:700 15px/20px var(--f);color:var(--ink)}
+.dseller span,.dto span{display:block;font:400 13px/18px var(--f);color:var(--body);overflow-wrap:anywhere}
+.dkind{margin:2px 0 0;text-align:right;flex:none;color:var(--p-ink)}
+.dparty{display:grid;grid-template-columns:1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.dto .t-over{margin:0 0 4px}
+.dmeta{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}
+.dmeta span{display:block;font:500 12px/16px var(--f);color:var(--mute)}.dmeta b{display:block;font:600 14px/20px var(--f);color:var(--ink);overflow-wrap:anywhere}
+.dlh{display:flex;justify-content:space-between;padding:12px 0 6px;font:600 12px/16px var(--f);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.dl{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
+.dl>div{min-width:0}.dl>div b{display:block;font:600 15px/22px var(--f);color:var(--ink);overflow-wrap:anywhere}
+.dl>div span{display:block;font:400 13px/18px var(--f);color:var(--mute)}.dl>b{font:600 15px/22px var(--f);color:var(--ink);white-space:nowrap}
+.dtax{padding-top:6px}
+.dt{display:flex;justify-content:space-between;padding:6px 0;font:400 14px/20px var(--f);color:var(--body)}.dt b{font-weight:600;color:var(--ink);white-space:nowrap}
+.dt.tot{border-top:1px solid var(--line2);margin-top:6px;padding-top:12px;font:800 18px/24px var(--f);color:var(--ink)}
+.dwords{margin:6px 0 0;font:400 13px/18px var(--f);color:var(--body)}
+.dfoot{margin:12px 0 0;padding:10px 12px;border-radius:var(--r-in);background:var(--bg);font:400 13px/18px var(--f);color:var(--body)}
+/* payment rows (Jobber: method, date, reference) */
+.prow{display:flex;gap:12px;align-items:center;min-height:64px;padding:10px 0;border-bottom:1px solid var(--line)}
+.prow:last-child{border-bottom:0}
+.prow .pic{width:40px;height:40px;border-radius:50%;background:var(--ok-t);color:var(--ok);display:grid;place-items:center;flex:none}
+.prow .m{flex:1;min-width:0}.prow .m b{display:block;font:600 15px/22px var(--f);color:var(--ink)}.prow .m span{display:block;font:400 13px/18px var(--f);color:var(--mute);overflow-wrap:anywhere}
+.prow .r{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:none}
+/* desktop: the page fills 1280 with a main column and a right rail (customer, activity, money) */
+.dgrid{display:grid;grid-template-columns:minmax(0,1fr) 336px;gap:24px;align-items:start}
+.dgrid>div>:first-child,.dside>:first-child{margin-top:0}
+.dcont .doc{border-radius:var(--r-card);box-shadow:var(--e1);margin-top:16px;padding:28px 32px}
+.dcont .doc .dparty{grid-template-columns:1fr 1fr;gap:24px}
+.dcont .dates{border-radius:0 0 var(--r-card) var(--r-card);margin-top:-16px;position:relative;box-shadow:var(--e1)}
+.dside .blk{padding:18px 20px}
+.dside .money{padding:20px}
+.dcont .dtabs{margin:-8px 0 0}
+/* visit photo thumbnail (a drawn DEMO photo, not a grey placeholder) */
+.thumb svg.ph{position:absolute;inset:0;width:100%;height:100%}
+.gal .retake{align-self:flex-start}
+/* chat: an inline approval card and suggested questions */
+.msgs .card{background:#fff;border-radius:var(--r-card);box-shadow:var(--e1);padding:14px 16px}
+.msgs .card .ba{margin-top:8px}
+.msgs .day{align-self:center;font:500 12px/16px var(--f);color:var(--mute)}
+.sugg{display:flex;flex-direction:column;gap:8px;padding:0 20px 20px}
+.sugg .btn{justify-content:flex-start}
+.steps3{counter-reset:s;list-style:none;margin:0;padding:0}
+.steps3 li{counter-increment:s;position:relative;padding:0 0 14px 36px;font:400 15px/22px var(--f);color:var(--body)}
+.steps3 li:before{content:counter(s);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--p-tint);color:var(--p-ink);font:700 13px/24px var(--f);text-align:center}
+.steps3 li b{color:var(--ink);font-weight:600}
+/* fix1: public pay page on desktop, two columns (red team H4) */
+.pubwrap{max-width:1080px;margin:28px auto;padding:0 32px}
+.pubwrap .pbar{display:flex;justify-content:space-between;align-items:center;padding:16px 24px;background:#fff;border-radius:var(--r-card);box-shadow:var(--e1);margin-bottom:16px}
+.pubwrap .pbar b{font:800 18px/24px var(--f);color:var(--ink)}.pubwrap .pbar span{font:400 14px/20px var(--f);color:var(--mute)}
+.pubwrap .pact{padding:16px 20px;background:#fff;border-radius:var(--r-card);box-shadow:var(--e1);margin-top:16px}
+.bbar .btn{padding:0 16px}.bbar .btn.round{padding:0}
+.bbar .composer{flex:1;min-width:0}
+.sugg .btn{text-align:left}
+/* who can open what (gaps 2): a plain table, one row per page */
+.amx{width:100%;border-collapse:collapse;font:400 14px/20px var(--f);color:var(--body)}
+.amx th{text-align:left;font:600 13px/18px var(--f);color:var(--mute);padding:0 8px 8px 0;border-bottom:1px solid var(--line);vertical-align:bottom}
+.amx td{padding:10px 8px 10px 0;border-bottom:1px solid var(--line)}
+.amx tr:last-child td{border-bottom:0}
+.amx td.y{color:#12804f;font-weight:600}.amx td.y .ico{width:16px;height:16px;vertical-align:-3px;margin-right:4px}
+.amx td.n{color:var(--mute)}
+/* chat on desktop: one white conversation pane, composer at its foot (gaps 2) */
+.dcont .chatpane{background:#fff;border-radius:var(--r-card);box-shadow:var(--e1);min-height:560px;display:flex;flex-direction:column;padding:16px}
+.dcont .chatpane .msgs{background:none;margin-top:0;flex:1}
+.dcont .chatpane .composer{margin-top:16px}
+.dcont .chatpane .sugg{padding:0 0 8px}
+
+body{margin:0;background:#e6e9ef;font-family:var(--f);color:var(--body)}
+.wrap{max-width:1344px;margin:auto;padding:40px 32px 64px}
+.wrap>h1{font:800 32px/40px var(--f);color:var(--ink);margin:0 0 8px;letter-spacing:-.02em}
+.lede{font:400 16px/24px var(--f);max-width:860px;margin:0 0 10px}
+.eyebrow{font:600 12px/16px var(--f);letter-spacing:.06em;text-transform:uppercase;color:var(--p-ink);margin:0 0 8px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.flow a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;background:#fff;color:var(--p-ink);font:600 14px/20px var(--f);text-decoration:none;box-shadow:var(--e1)}
+.fr{margin-top:64px}.fr>h2{font:800 26px/32px var(--f);color:var(--ink);margin:4px 0 6px;letter-spacing:-.02em}
+.fr .cap,.st .c{font:400 15px/22px var(--f);max-width:860px;margin:0 0 6px}
+.added{display:inline-block;vertical-align:middle;background:var(--warn-t);color:#5c3900;font:700 12px/16px var(--f);padding:4px 8px;border-radius:6px;margin-left:10px}
+.st{margin-top:40px}.st h3{font:700 18px/24px var(--f);color:var(--ink);margin:0 0 4px}.st h3 span{color:var(--p-ink);margin-right:10px}
+.st .pr{background:var(--warn-t);color:#5c3900;border-radius:10px;padding:12px 14px;font:400 14px/20px var(--f);max-width:860px;margin:8px 0}
+.st .na{background:#fff;border-radius:14px;padding:16px 20px;max-width:860px;font:400 15px/22px var(--f)}
+.devs{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start;margin-top:16px}
+.narrow-note{display:none;font:400 14px/20px var(--f);margin:8px 0 0}
+#open ul{max-width:900px;margin:0;padding-left:20px}#open li{font:400 15px/22px var(--f);margin:0 0 8px}
+@media (max-width:1343px){.devs .desk{display:none}.narrow-note{display:block}}
+@media (max-width:420px){
+ .wrap{padding:24px 0 40px}.wrap>h1,.lede,.eyebrow,.flow,.fr>h2,.fr .cap,.st h3,.st .c,.st .pr,.narrow-note,#open ul{margin-left:16px;margin-right:16px}
+ .st .na{border-radius:0}.device{width:360px;padding:0;border-radius:0;background:none;box-shadow:none}.screen{border-radius:0}
+}
+.raw .wrap{max-width:none;padding:0}.raw .devs .desk{display:flex}.raw .narrow-note{display:none}
+
+/* Studio mock: only the parts the FOP system lacks (a sign-in hero, a scope row with its code, the show-once token well) */
+.hero{background:#fff;padding:28px 20px 24px}
+.hero .t-h1{margin:0 0 8px}
+.hero .t-body{margin:0 0 24px}
+.hero .field{margin-bottom:16px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.scope{display:flex;gap:12px;align-items:flex-start;min-height:56px;padding:12px 0;border-bottom:1px solid var(--line)}
+.scope:last-child{border-bottom:0;padding-bottom:0}
+.scope i{width:24px;height:24px;border-radius:6px;border:1.5px solid var(--line2);display:grid;place-items:center;flex:none;margin-top:1px}
+.scope i.on{background:var(--p);border-color:var(--p);color:#fff}.scope i .ico{width:16px;height:16px;stroke-width:2.5}
+.scope b{display:block;font:500 16px/22px var(--f);color:var(--ink)}
+.scope code{display:block;font:400 13px/18px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--mute);margin-top:2px}
+.blk .seg{padding:0;border:0;background:none;flex-wrap:wrap}
+.reveal{background:#fff;padding:28px 20px 24px;text-align:center}
+.reveal .t-over{margin:0 0 12px}
+.well{border:1.5px dashed var(--p-line);background:var(--p-tint);border-radius:var(--r-in);padding:16px 12px;font:600 19px/26px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink);letter-spacing:.02em;overflow-wrap:anywhere}
+.reveal .chips{justify-content:center;margin:12px 0 20px}
+.addr{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+.dcont .addr{flex-direction:row;align-items:center;justify-content:space-between}
+.tline{display:flex;gap:12px;align-items:flex-start;font:400 14px/20px var(--f);color:var(--body)}.tline .ico{color:var(--ok);margin-top:1px}
+.dcont .reveal,.dcont .hero{border-radius:var(--r-card);box-shadow:var(--e1)}
+.dcont .alert,.dcont .reveal+*{margin-top:16px}
+.addr span{font:500 15px/22px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink);overflow-wrap:anywhere;min-width:0}
+.sbrand{display:flex;align-items:center;gap:10px}
+.sbrand .mk{width:28px;height:28px;border-radius:8px;background:var(--p);color:#fff;display:grid;place-items:center;font:800 15px/1 var(--f)}
+.abar .sbrand{flex:1;justify-content:center;font:700 17px/24px var(--f);color:var(--ink)}
+.dnav .brand.sbrand{padding:0 12px 20px}
+.dnav .app{font:600 12px/16px var(--f);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);padding:8px 12px 6px}
+.pubwrap .hero,.pubwrap .reveal{border-radius:var(--r-card);box-shadow:var(--e1)}
+.pubwrap .hero{padding:40px}
+.dside .rhead{margin:0}
+.dcont .rhead+.blk,.dside * + .blk{margin-top:16px}.dside>.blk:first-child{margin-top:0}
+.spanel .steps3 li b+*{}
+.split{display:grid;grid-template-columns:1fr 1fr;min-height:100%;background:#fff}
+.sform{padding:40px 64px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.sform .sbrand.top{font:700 17px/24px var(--f);color:var(--ink);margin-bottom:24px}
+.sform .hero{padding:0 0 16px}
+.spanel{background:var(--p-tint);padding:64px;display:flex;flex-direction:column;justify-content:center}
+.spanel .t-over{margin:0 0 20px}.spanel .steps3 li{font-size:17px;line-height:26px;margin-bottom:20px}
+.spanel .sfoot{font:400 14px/20px var(--f);color:var(--body);margin:24px 0 0;padding-top:20px;border-top:1px solid var(--p-line)}
+.st .eng{font:400 13px/19px var(--f);color:var(--mute);max-width:1280px;margin:12px 0 0}
+.st .eng b{color:var(--body);font-weight:600}
+</style></head><body><div class="wrap"><p class="eyebrow">Saarathi Studio · restyle mock for approval · 26 Dec 2026</p><h1>S1 and S4 on the approved design system</h1><p class="lede">The same content and states as the 25-Dec concept-to-live storyboard, redrawn only from the FOP design system (tools/ds.css, tools/ds.py; rules in fop-refs/craft-notes.md): ServiceTitan layout, Square spacing and type, Jobber staging for the one big value, the approved blue #4668d6. Each state: a fixed 360 x 800 phone screen and a 1280 desktop page. Sample data only.</p><p class="narrow-note">Phone screens show here; each 1280 desktop page shows on a window at least 1344 px wide.</p><section class="fr"><div class="st" id="s1"><h3><span>S1</span>Owner sign-in</h3><p class="c">Owner types an email and asks for a code. The answer never says whether the email is known.</p><div class="devs"><div class="device" data-frame="S1 · 360"><div class="screen app"><div class="sbar"><span>9:41</span><span class="bat"><span class="sig"><b style="height:5px"></b><b style="height:8px"></b><b style="height:11px"></b></span><i></i></span></div><div class="abar"><span class="ib" aria-hidden="true"></span><span class="sbrand">Saarathi Studio</span><span class="ib" aria-hidden="true"></span></div><div class="scroll" tabindex="0"><div class="hero"><h1 class="t-h1">Sign in to your studio</h1><p class="t-body">We email you a 6-digit code. No password.</p><div class="field"><label>Email</label><div class="in">ravi@fixonephone.example</div></div><button class="btn pri wide"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Send code</button></div><section class="blk"><div class="blk-h"><div class="t-h2">How sign-in works</div></div><ol class="steps3"><li><b>Email.</b> We send a 6-digit code.</li><li><b>Code.</b> Enter the 6 digits.</li><li><b>Passkey.</b> Add a passkey on this device.</li></ol></section><div class="trust"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><span>Same answer for every email, so nobody can test who has an account.</span></div></div><div class="homeind"></div></div></div><div class="desk app" data-frame="S1 · 1280"><div class="chrome"><i></i><i></i><i></i><u>studio.saarathi.io/signin</u></div><div class="body pub" tabindex="0"><div class="split"><div class="sform"><div class="sbrand top">Saarathi Studio</div><div class="hero"><h1 class="t-h1">Sign in to your studio</h1><p class="t-body">We email you a 6-digit code. No password.</p><div class="field"><label>Email</label><div class="in">ravi@fixonephone.example</div></div><button class="btn pri wide"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Send code</button></div><div class="tline"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><span>Same answer for every email, so nobody can test who has an account.</span></div></div><div class="spanel"><p class="t-over">How sign-in works</p><ol class="steps3"><li><b>Email.</b> We send a 6-digit code.</li><li><b>Code.</b> Enter the 6 digits.</li><li><b>Passkey.</b> Add a passkey on this device.</li></ol><p class="sfoot">Approvals and agent grants need a passkey on this device.</p></div></div></div></div></div><p class="eng"><b>Engineering notes (kept off the screen):</b> Always answers &quot;sent&quot;: an unknown email or one over its limit gets the same reply and no mail (session.ts:1-4, 59-71). Starts are limited per email per window by governed config (session.ts:52-57). Mailed by the email adapter, no provider shown (session.ts:23-26; R-448). No Owner chip: nobody is signed in yet.</p></div><div class="st" id="s4-1"><h3><span>S4.1</span>Connect Claude: the grant form</h3><p class="c">Owner names the agent, picks what it may do and when access ends, then signs with a passkey.</p><div class="devs"><div class="device" data-frame="S4 grant · 360"><div class="screen app"><div class="sbar"><span>9:41</span><span class="bat"><span class="sig"><b style="height:5px"></b><b style="height:8px"></b><b style="height:11px"></b></span><i></i></span></div><div class="abar"><button class="ib" aria-label="Back"><svg class="ico s24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ttl">Connect an AI agent</div><span class="ib" aria-hidden="true"></span></div><div class="scroll" tabindex="0"><div class="rhead"><div class="chips"><span class="chip pri">Builder</span></div><div class="rtitle">Claude (builder)</div><div class="meta"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v11H3z"/><path d="M9 8V5h6v3"/></svg><span>Fix One Phone only</span></div><div class="meta"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Access ends after Standard: N days</span></div></div><section class="blk"><div class="field"><label>Agent name</label><div class="in">Claude (builder)</div></div></section><section class="blk"><div class="blk-h"><div class="t-h2">What it may do</div></div><div class="scope"><i class="on"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><div><b>Write parts of the app</b><code>build.part_write</code></div></div><div class="scope"><i class="on"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><div><b>Write pieces of the app</b><code>build.piece_write</code></div></div><div class="scope"><i class=""></i><div><b>See the app, read only</b><code>build.view</code></div></div></section><section class="blk"><div class="blk-h"><div class="t-h2">Access ends after</div></div><div class="seg"><a class="">Short: N days</a><a class="on">Standard: N days</a><a class="">Long: N days</a></div></section><div class="trust"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><span>Locked until you hold 2 passkeys.</span></div></div><div class="bbar"><button class="btn pri wide"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/></svg>Grant with passkey</button></div><div class="homeind"></div></div></div><div class="desk app" data-frame="S4 grant · 1280"><div class="chrome"><i></i><i></i><i></i><u>studio.saarathi.io/apps/fix-one-phone/agents</u></div><div class="body two"><nav class="dnav"><div class="brand sbrand">Saarathi Studio</div><div class="app">App</div><a class=""><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v11H3z"/><path d="M9 8V5h6v3"/></svg>Fix One Phone</a><a class="on"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 14h.01M15 14h.01"/></svg>Agents</a><div class="who"><b>Ravi</b>Owner</div></nav><div class="dmain" tabindex="0"><div class="dhead"><div class="l"><div class="chips"><span class="chip pri">Builder</span></div><div class="rtitle">Connect an AI agent</div><div class="metas"><div class="meta"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v11H3z"/><path d="M9 8V5h6v3"/></svg><span>Gives one agent access to Fix One Phone only</span></div></div></div><div class="acts"><button class="btn pri "><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/></svg>Grant with passkey</button></div></div><div class="dcont"><div class="dgrid"><div><section class="blk"><div class="field"><label>Agent name</label><div class="in">Claude (builder)</div></div></section><section class="blk"><div class="blk-h"><div class="t-h2">What it may do</div></div><div class="scope"><i class="on"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><div><b>Write parts of the app</b><code>build.part_write</code></div></div><div class="scope"><i class="on"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><div><b>Write pieces of the app</b><code>build.piece_write</code></div></div><div class="scope"><i class=""></i><div><b>See the app, read only</b><code>build.view</code></div></div></section><section class="blk"><div class="blk-h"><div class="t-h2">Access ends after</div></div><div class="seg"><a class="">Short: N days</a><a class="on">Standard: N days</a><a class="">Long: N days</a></div></section></div><aside class="dside"><div class="rhead"><div class="chips"><span class="chip pri">Builder</span></div><div class="rtitle">Claude (builder)</div><div class="meta"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v11H3z"/><path d="M9 8V5h6v3"/></svg><span>Fix One Phone only</span></div><div class="meta"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Access ends after Standard: N days</span></div></div><section class="blk"><div class="tline"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><span>Locked until you hold 2 passkeys.</span></div></section></aside></div></div></div></div></div></div><p class="eng"><b>Engineering notes (kept off the screen):</b> Builder scopes part_write, piece_write; build.view is the optional read-only scope (agent-grants.ts:7-12). Expiry choices come from governed config. Grant needs a NEW passkey purpose &quot;grant&quot; (passkey.ts:36) and is refused below 2 live passkeys (passkey.ts:100).</p></div><div class="st" id="s4-2"><h3><span>S4.2</span>Connect Claude: token shown once</h3><p class="c">After Grant: the token is shown once, with the MCP address beside it.</p><div class="devs"><div class="device" data-frame="S4 token · 360"><div class="screen app"><div class="sbar"><span>9:41</span><span class="bat"><span class="sig"><b style="height:5px"></b><b style="height:8px"></b><b style="height:11px"></b></span><i></i></span></div><div class="abar"><button class="ib" aria-label="Back"><svg class="ico s24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ttl">Claude (builder)</div><span class="ib" aria-hidden="true"></span></div><div class="scroll" tabindex="0"><div class="rhead"><div class="chips"><span class="chip pri">Builder</span><span class="chip ok"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Access granted</span></div><div class="rtitle">Claude (builder)</div><div class="meta"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v11H3z"/><path d="M9 8V5h6v3"/></svg><span>Fix One Phone only</span></div><div class="meta"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Access ends after Standard: N days</span></div></div><div class="reveal"><p class="t-over">Connection token</p><div class="well">sgt_b7Kq3xVn...4mZx</div><div class="chips"><span class="chip warn">Shown once</span></div><button class="btn pri wide"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 00-1-1H5a1 1 0 00-1 1v10a1 1 0 001 1h3"/></svg>Copy token</button></div><div class="alert warn" role="alert"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg><div><b>We keep only a fingerprint.</b> If you lose it: revoke this access and grant again.</div></div><section class="blk"><div class="blk-h"><div class="t-h2">MCP address</div></div><div class="addr"><span>https://preview.saarathi.io/mcp</span><button class="btn sec sm"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 00-1-1H5a1 1 0 00-1 1v10a1 1 0 001 1h3"/></svg>Copy address</button></div></section></div><div class="homeind"></div></div></div><div class="desk app" data-frame="S4 token · 1280"><div class="chrome"><i></i><i></i><i></i><u>studio.saarathi.io/apps/fix-one-phone/agents</u></div><div class="body two"><nav class="dnav"><div class="brand sbrand">Saarathi Studio</div><div class="app">App</div><a class=""><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v11H3z"/><path d="M9 8V5h6v3"/></svg>Fix One Phone</a><a class="on"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 14h.01M15 14h.01"/></svg>Agents</a><div class="who"><b>Ravi</b>Owner</div></nav><div class="dmain" tabindex="0"><div class="dhead"><div class="l"><div class="chips"><span class="chip pri">Builder</span><span class="chip ok"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Access granted</span></div><div class="rtitle">Access granted to Claude (builder)</div><div class="metas"><div class="meta"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v11H3z"/><path d="M9 8V5h6v3"/></svg><span>Fix One Phone only</span></div></div></div><div class="acts"></div></div><div class="dcont"><div class="dgrid"><div><div class="reveal"><p class="t-over">Connection token</p><div class="well">sgt_b7Kq3xVn...4mZx</div><div class="chips"><span class="chip warn">Shown once</span></div><button class="btn pri wide"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 00-1-1H5a1 1 0 00-1 1v10a1 1 0 001 1h3"/></svg>Copy token</button></div><div class="alert warn" role="alert"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg><div><b>We keep only a fingerprint.</b> If you lose it: revoke this access and grant again.</div></div><section class="blk"><div class="blk-h"><div class="t-h2">MCP address</div></div><div class="addr"><span>https://preview.saarathi.io/mcp</span><button class="btn sec sm"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 00-1-1H5a1 1 0 00-1 1v10a1 1 0 001 1h3"/></svg>Copy address</button></div></section></div><aside class="dside"><section class="blk"><div class="blk-h"><div class="t-h2">This access</div></div><div class="kv"><span>App</span><b>Fix One Phone</b></div><div class="kv"><span>May do</span><b>Write parts, write pieces</b></div><div class="kv"><span>Access ends</span><b>Standard: N days</b></div></section></aside></div></div></div></div></div></div><p class="eng"><b>Engineering notes (kept off the screen):</b> One agent_grants row is both grant and credential, for ONE app (agent-grants.ts:1-3, 22-30; sql:13-25). Only the token hash is stored (sql:20), so it cannot be shown twice. NEW, needs Goutam&#x27;s approval: plain-word scope labels, the expiry list, copy buttons, the show-once screen, the sgt_ prefix.</p></div></section></div></body></html>
